@@ -1,0 +1,82 @@
+### 1. 회원가입 (이미 있으면 409, 그대로 2번으로)
+POST http://localhost:8080/api/members
+Content-Type: application/json
+
+{
+  "email": "jwt01@test.com",
+  "nickname": "jwt학생",
+  "password": "user1234"
+}
+
+### 1. 회원가입 (이미 있으면 409, 그대로 2번으로)
+POST http://localhost:8080/api/members
+Content-Type: application/json
+
+{
+  "email": "jwt02@test.com",
+  "nickname": "jwt학생2",
+  "password": "user1234"
+}
+
+### 2. 로그인 → accessToken 발급 (응답의 토큰을 아래 변수에 자동 저장) user
+POST http://localhost:8080/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "jwt01@test.com",
+  "password": "user1234"
+}
+
+> {% client.global.set("accessToken", response.body.data.accessToken); %}
+
+### 2. 관리자 로그인 → accessToken 발급 (응답의 토큰을 아래 변수에 자동 저장) admin
+POST http://localhost:8080/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "jwt02@test.com",
+  "password": "user1234"
+}
+
+> {% client.global.set("accessToken", response.body.data.accessToken); %}
+
+### 3. 토큰 검증 → 200 (DB 조회 없이 토큰에서 꺼낸 정보)
+GET http://localhost:8080/api/auth/me
+Authorization: Bearer {{accessToken}}
+
+### 4. 헤더 없이 → 401 INVALID_TOKEN
+GET http://localhost:8080/api/auth/me
+
+### 퀴즈 생성 -> USER권한으로 요청을 보냈을 때 403 -> 권한 없음
+POST http://localhost:8080/api/posts/1/quizzes
+Authorization: Bearer {{accessToken}}
+
+### 퀴즈 생성 -> ADMIN권한으로 요청을 보냈을 때 201 -> 성공
+POST http://localhost:8080/api/posts/1/quizzes
+Authorization: Bearer {{accessToken}}
+
+### 퀴즈 생성 -> USER을 ADMIN으로 위조해서 보냈을 때 401 -> 유효하지 않은 토큰
+# JWT : Header.Payload.Signature 이렇게 생겼는데 -> Payload 부분에 "role": "ROLE_ADMIN" 이 부분만 ADMIN으로 변경해서 Payload만 변경함
+# 변경 했음에도 유효하지 않은 토큰이라고 뜨는 이유 : Header, Payload를 만들 때 Signature 값이 영향을 주기 때문에 Signature의 값이 다르면 다르다고 판단함
+POST http://localhost:8080/api/posts/1/quizzes
+Authorization: Bearer {{accessToken}}
+
+### 3. 유효기간이 잛은 토큰 검증 401 (DB 조회 없이 토큰에서 꺼낸 정보) -> 만료된 토큰
+# 1분짜리 토큰
+GET http://localhost:8080/api/auth/me
+Authorization: Bearer {{accessToken}}
+
+### 유효기간이 짧은 토큰으로 퀴즈 생성 401 -> 만료된 토큰
+POST http://localhost:8080/api/posts/1/quizzes
+Authorization: Bearer {{accessToken}}
+
+### 게시글 작성하기
+POST http://localhost:8080/api/posts
+Content-Type: application/json
+Authorization: Bearer {{accessToken}}
+
+{
+  "title": "테스트용 글",
+  "content": "테스트용 내용",
+  "categoryId": 3
+}
