@@ -1,0 +1,46 @@
+spring:
+  application:
+    name: study-board
+  # 기본 폼 로그인에 사용할 회원 정보 -> Spring  Security가 메모리에 저장
+#  security:
+#    user:
+#      name: student
+#      # student1234
+#      password: "$2a$10$iBClSCob5LCnwW1Dff4YvOkORrJR/m.fYCddpqIL29SMM0e8wWrVC"
+#      roles: USER
+  datasource:
+    url: jdbc:mysql://localhost:3306/study_board
+    username: root
+    password: 1234
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+
+    properties:
+      hibernate:
+        format_sql: true
+  ai:
+    openai:
+      api-key:
+      chat:
+
+        model: gpt-5-mini
+
+logging:
+  level:
+    org.hibernate.SQL: debug
+    org.hibernate.orm.jdbc.bind: trace
+#    보안 필터 로그
+    org.springframework.security: trace
+
+study-board:
+  ai:
+    grading-model: gpt-5-nano
+
+jwt:
+  secret: 솔트룩스LLM과정화이팅!!!
+#  access-token-expiration: 3600000
+  access-token-expiration: 60000 # 10분
+  # 남은 시간이 renew-threshold 이하가 되면 토큰을 새로 발급
+  renew-threshold: 30000 # 30초

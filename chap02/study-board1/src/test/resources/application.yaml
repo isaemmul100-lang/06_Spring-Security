@@ -28,3 +28,9 @@ study-board:
   ai:
 
     grading-model: gpt-5-nano
+
+jwt:
+  secret: 솔트룩스LLM과정파이팅!!!
+  #  access-token-expiration: 3600000 # 1시간
+  access-token-expiration: 660000  # 11분
+  renew-threshold: 600000

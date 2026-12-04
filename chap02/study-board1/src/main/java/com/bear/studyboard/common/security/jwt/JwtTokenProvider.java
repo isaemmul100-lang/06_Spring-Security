@@ -23,16 +23,19 @@ public class JwtTokenProvider {
 
     public static final String BEARER_PREFIX = "Bearer "; // 베어러 프리픽스
     private final long accessTokenExpiration; // 만료기한
+    private final long renewThreshold; // 갱신할 시간
     private final SecretKey secretKey; // 시크릿키
 
     public JwtTokenProvider(@Value("${jwt.secret}") String secret,
-                            @Value("${jwt.access-token-expiration}") long accessTokenExpiration) {
+                            @Value("${jwt.access-token-expiration}") long accessTokenExpiration,
+                            @Value("${jwt.renew-threshold}") long renewThreshold) {
         // yaml의 Base64 문자열 -> 바이트 -> HMAC-SHA 비밀키 객체
 //        this.secretKey = Keys.hmacShaKeyFor(Decoders.BASE64.decode(secret)); // base64 인코딩한 내용으로 작성할 때
         this.secretKey = Keys.hmacShaKeyFor(
                 secret.getBytes(StandardCharsets.UTF_8)
         ); // 일반 문자열로 KEY 만들 때
         this.accessTokenExpiration = accessTokenExpiration;
+        this.renewThreshold = renewThreshold;
     }
 
     // 토큰발급

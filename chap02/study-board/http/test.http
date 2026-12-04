@@ -1,0 +1,104 @@
+### 1. 회원가입 (이미 있으면 409, 그대로 2번으로)
+POST http://localhost:8080/api/members
+Content-Type: application/json
+
+{
+  "email": "jwt01@test.com",
+  "nickname": "jwt학생",
+  "password": "user1234"
+}
+
+### 2. 로그인 → accessToken 발급 (응답의 토큰을 아래 변수에 자동 저장)
+POST http://localhost:8080/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "jwt01@test.com",
+  "password": "user1234"
+}
+
+> {% client.global.set("accessToken", response.body.data.accessToken); %}
+
+
+### 1. 관리자 회원가입 -> DB에서 직접 관리자로 변경
+POST http://localhost:8080/api/members
+Content-Type: application/json
+
+{
+  "email": "jwt02@test.com",
+  "nickname": "jwt학생2",
+  "password": "user1234"
+}
+
+### 2. 관리자 로그인
+POST http://localhost:8080/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "jwt02@test.com",
+  "password": "user1234"
+}
+
+
+### 3. 토큰 검증 → 200 (DB 조회 없이 토큰에서 꺼낸 정보)
+GET http://localhost:8080/api/auth/me
+Authorization: Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiI2Iiwicm9sZSI6IlJPTEVfVVNFUiIsImVtYWlsIjoiand0MDFAdGVzdC5jb20iLCJpYXQiOjE3OTYyNzQwMzEsImV4cCI6MTc5NjI3NzYzMX0.AjFXrL332uJaKzX3ZkOyYUHIvHPwCDlibn52OfMFPeY
+
+### 4. 헤더 없이 → 401 INVALID_TOKEN
+GET http://localhost:8080/api/auth/me
+
+// user 토큰
+// eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiI2Iiwicm9sZSI6IlJPTEVfVVNFUiIsImVtYWlsIjoiand0MDFAdGVzdC5jb20iLCJpYXQiOjE3OTYyNzYyMDMsImV4cCI6MTc5NjI3OTgwM30.roYeqCQaL3A85HrB-YvxmHm70fyCVCCiLuv6Zm4NIUM
+
+// admin 토큰
+// eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiI3Iiwicm9sZSI6IlJPTEVfQURNSU4iLCJlbWFpbCI6Imp3dDAyQHRlc3QuY29tIiwiaWF0IjoxNzk2Mjc2NTY2LCJleHAiOjE3OTYyODAxNjZ9.27JffCx18_zs3u8V_NpTij3Bw7XNAwLkxGAAedbx_sI
+
+// 1분짜리 토큰 (3시)
+// eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiI3Iiwicm9sZSI6IlJPTEVfQURNSU4iLCJlbWFpbCI6Imp3dDAyQHRlc3QuY29tIiwiaWF0IjoxNzk2Mjc4NTMwLCJleHAiOjE3OTYyNzg1OTB9._l1Ad9ATKphHfOLICVanKa1FTXVeC7yTK1Nd5iTo34M
+### 퀴즈 생성 -> USER권한으로 요청을 보냈을때 403
+POST http://localhost:8080/api/posts/1/quizzes
+Authorization: Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiI2Iiwicm9sZSI6IlJPTEVfVVNFUiIsImVtYWlsIjoiand0MDFAdGVzdC5jb20iLCJpYXQiOjE3OTYyNzYyMDMsImV4cCI6MTc5NjI3OTgwM30.roYeqCQaL3A85HrB-YvxmHm70fyCVCCiLuv6Zm4NIUM
+
+### 퀴즈 생성 -> ADMIN권한으로 요청을 보냈을때 403
+POST http://localhost:8080/api/posts/1/quizzes
+Authorization: Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiI3Iiwicm9sZSI6IlJPTEVfQURNSU4iLCJlbWFpbCI6Imp3dDAyQHRlc3QuY29tIiwiaWF0IjoxNzk2Mjc4NzA1LCJleHAiOjE3OTYyNzg3NjV9.yRZ0T2Muwp0InSkzK4PQYu6JIpnRP57enhbVkQ-jkxQ
+
+### 퀴즈 생성 -> USER를 ADMIN으로 위조해서 보냈을때
+POST http://localhost:8080/api/posts/1/quizzes
+Authorization: Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiI2Iiwicm9sZSI6IlJPTEVfQURNSU4iLCJlbWFpbCI6Imp3dDAxQHRlc3QuY29tIiwiaWF0IjoxNzk2Mjc2MjAzLCJleHAiOjE3OTYyNzk4MDN9.aIZXDLqYm5-HQ9WV8KYFY75KffoDVwABcN6r48d9GjI
+
+### 퀴즈 생성 -> 만료된 토큰 (401 EXPIRED_TOKEN)
+POST http://localhost:8080/api/posts/1/quizzes
+Authorization: Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiI3Iiwicm9sZSI6IlJPTEVfQURNSU4iLCJlbWFpbCI6Imp3dDAyQHRlc3QuY29tIiwiaWF0IjoxNzk2Mjc4NTMwLCJleHAiOjE3OTYyNzg1OTB9._l1Ad9ATKphHfOLICVanKa1FTXVeC7yTK1Nd5iTo34M
+
+### 게시글 작성하기
+POST http://localhost:8080/api/posts
+Content-Type: application/json
+Authorization: Bearer {{accessToken}}
+
+{
+  "title": "테스트용 글",
+  "content": "테스트 콘텐츠",
+  "categoryId": 1,
+  "authorId": 1
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

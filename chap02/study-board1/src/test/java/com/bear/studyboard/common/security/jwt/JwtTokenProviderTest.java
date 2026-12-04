@@ -18,8 +18,9 @@ class JwtTokenProviderTest {
     private static final String SECRET = "솔트룩스LLM과정파이팅!!!";
     private static final String OTHER_SECRET = "다른시크릿입니다솔트룩스LLM과정파이팅!!!";
     private static final Long ONE_HOUR = 3600000L;
+    private static final Long TEN_MINUTES = 600000L;
 
-    private final JwtTokenProvider jwtTokenProvider = new JwtTokenProvider(SECRET, ONE_HOUR);
+    private final JwtTokenProvider jwtTokenProvider = new JwtTokenProvider(SECRET, ONE_HOUR, TEN_MINUTES);
 
     @Test
     void createToken() {
@@ -87,7 +88,7 @@ class JwtTokenProviderTest {
     void otherSecretToken() {
 
         // 원본과 서명이 다름
-        JwtTokenProvider other_jwtTokenProvider = new JwtTokenProvider(OTHER_SECRET, ONE_HOUR);
+        JwtTokenProvider other_jwtTokenProvider = new JwtTokenProvider(OTHER_SECRET, ONE_HOUR, TEN_MINUTES);
 
         // 다른 서명으로 만든 토큰
         String token = other_jwtTokenProvider.createAccessToken(1L, "user@gmail.com", MemberRole.ADMIN);
