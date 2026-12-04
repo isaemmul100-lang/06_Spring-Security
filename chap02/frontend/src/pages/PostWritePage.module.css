@@ -1,0 +1,65 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-20);
+}
+
+.back {
+  align-self: flex-start;
+  color: var(--semantic-foreground-neutral-secondary);
+}
+
+.back:hover {
+  color: var(--semantic-foreground-neutral-primary);
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  align-items: start;
+  gap: var(--spacing-20);
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-24);
+  padding: var(--spacing-32);
+  background: var(--semantic-background-neutral-primary);
+  border: 1px solid var(--semantic-line-neutral-primaryOpaque);
+  border-radius: var(--radius-12);
+}
+
+.guide {
+  position: sticky;
+  top: calc(var(--spacing-64) + var(--spacing-20));
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-12);
+  padding: var(--spacing-24);
+  background: var(--semantic-surface-brand-subtle);
+  border: 1px solid var(--semantic-line-brand-primary);
+  border-radius: var(--radius-12);
+  color: var(--semantic-foreground-neutral-secondary);
+}
+
+.guide h2 {
+  color: var(--semantic-foreground-neutral-primary);
+}
+
+@media (max-width: 1199px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .guide {
+    position: static;
+    order: -1;
+  }
+}
+
+@media (max-width: 767px) {
+  .card {
+    padding: var(--spacing-20);
+  }
+}

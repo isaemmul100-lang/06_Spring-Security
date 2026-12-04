@@ -1,0 +1,14 @@
+.track {
+  width: 100%;
+  height: var(--spacing-6);
+  border-radius: var(--radius-full);
+  background: var(--semantic-surface-disable-primary);
+  overflow: hidden;
+}
+
+.fill {
+  height: 100%;
+  border-radius: var(--radius-full);
+  background: var(--semantic-surface-brand-heavy);
+  transition: width 0.3s;
+}

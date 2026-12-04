@@ -1,0 +1,5059 @@
+{
+  "$meta": {
+    "name": "Montage 디자인 토큰",
+    "generatedAt": "2026-12-01",
+    "sources": {
+      "atomic": "packages/theme/src/theme/atomic/*.ts",
+      "opacity": "packages/theme/src/theme/opacity/index.ts",
+      "semantic": "packages/theme/src/theme/semantic/index.ts",
+      "semanticColorUsage": "docs/src/features/docs/components/foundations/colors/semantic/index.tsx",
+      "semanticShadowUsage": "docs/src/features/docs/components/foundations/elevation/ (tab, normal/style-grid, spread/style-grid)",
+      "typography": "packages/theme/src/theme/typography/index.ts (packages/core/src/components/typography/style.ts 가 적용)",
+      "radius": "packages/core/src/components/*/style.ts (+ icon-button 프리셋 값은 icon-button/constants.ts)",
+      "spacing": "packages/theme/src/theme/spacing/index.ts (값은 packages/theme/src/theme/primitive/index.ts 를 참조), 용도는 docs/src/features/docs/components/foundations/grid/index.tsx 의 Spacing 문단",
+      "fontFamily": "packages/core/scripts/reset.mjs (@montage-ui/core/reset.css 로 배포됨)"
+    },
+    "alphaRule": "addHexOpacity(hex, value) = hex.substring(0, 7) + Math.round(value * 255).toString(16).padStart(2, \"0\").toUpperCase() → #RRGGBBAA (packages/theme/src/utils/index.ts)",
+    "notes": [
+      "요청의 경로(packages/wds-theme, packages/wds)는 존재하지 않음. Montage 의 예전 이름이 WDS 이므로 packages/theme, packages/core 를 읽음.",
+      "모든 값은 theme 소스를 실행해 얻은 값이며, 반투명 색은 원본 addHexOpacity 로 다시 계산해 일치함을 확인함.",
+      "atomic.usedBy / opacity.usedBy: 그 값을 참조하는 시맨틱 토큰 목록 (light / dark 별).",
+      "semantic: type \"color\" 는 단일 색, type \"shadow\" 는 elevation.shadow.* 그림자. 그림자는 layers 에 레이어별 좌표와 색을 풀어 둠.",
+      "semantic dark line.neutral.primary 는 opacity 토큰 대신 숫자 0.32 를 직접 사용함 (opacity 단계에 32 없음).",
+      "typography: 크기·줄 높이는 소스에 적힌 rem 그대로이며 px 로 바꾸지 않음.",
+      "radius: theme 에도 radius 단계가 정의돼 있음 (themeRadiusScale). 실제 사용 값마다 같은 값의 theme 토큰을 themeToken 에 적음.",
+      "radius: border-radius: inherit 와 var(--…) 참조는 제외 (변수 값은 선언된 곳에서 수집). props 로 정해지는 값은 radiusDynamic 에 적음.",
+      "spacing: 원본 CSS 변수 이름 규칙(toCssVars, 점은 _ 로 바꿈)을 따라 cssVar 를 적음. 0.5 는 primitive 를 참조하지 않고 '0.5px' 를 직접 적음.",
+      "fontFamily: theme 에는 글꼴 정의가 없고, core 의 reset.css 가 body·textarea·input 에 글꼴 스택을 지정함. 글꼴 파일은 따로 불러와야 함 (fontLoading)."
+    ],
+    "counts": {
+      "atomic": 166,
+      "opacity": 15,
+      "semanticColor": 75,
+      "semanticShadow": 12,
+      "typography": 19,
+      "radius": 18,
+      "spacing": 19,
+      "fontFamily": 2
+    },
+    "unusedAtomic": [
+      "blue.10",
+      "blue.20",
+      "blue.30",
+      "blue.65",
+      "blue.70",
+      "blue.80",
+      "blue.90",
+      "blue.95",
+      "blue.99",
+      "coolNeutral.20",
+      "coolNeutral.30",
+      "coolNeutral.60",
+      "coolNeutral.95",
+      "cyan.10",
+      "cyan.20",
+      "cyan.30",
+      "cyan.70",
+      "cyan.80",
+      "cyan.90",
+      "cyan.95",
+      "cyan.99",
+      "green.10",
+      "green.20",
+      "green.30",
+      "green.40",
+      "green.70",
+      "green.80",
+      "green.90",
+      "green.95",
+      "green.99",
+      "lightBlue.10",
+      "lightBlue.20",
+      "lightBlue.30",
+      "lightBlue.70",
+      "lightBlue.80",
+      "lightBlue.90",
+      "lightBlue.95",
+      "lightBlue.99",
+      "lime.10",
+      "lime.20",
+      "lime.30",
+      "lime.40",
+      "lime.70",
+      "lime.80",
+      "lime.90",
+      "lime.95",
+      "lime.99",
+      "neutral.5",
+      "neutral.15",
+      "neutral.20",
+      "neutral.22",
+      "neutral.30",
+      "neutral.40",
+      "neutral.50",
+      "neutral.60",
+      "neutral.70",
+      "neutral.80",
+      "neutral.90",
+      "neutral.95",
+      "neutral.99",
+      "orange.10",
+      "orange.20",
+      "orange.30",
+      "orange.39",
+      "orange.40",
+      "orange.70",
+      "orange.80",
+      "orange.90",
+      "orange.95",
+      "orange.99",
+      "pink.10",
+      "pink.20",
+      "pink.30",
+      "pink.40",
+      "pink.70",
+      "pink.80",
+      "pink.90",
+      "pink.95",
+      "pink.99",
+      "purple.10",
+      "purple.20",
+      "purple.30",
+      "purple.70",
+      "purple.80",
+      "purple.90",
+      "purple.95",
+      "purple.99",
+      "red.10",
+      "red.20",
+      "red.30",
+      "red.70",
+      "red.80",
+      "red.90",
+      "red.95",
+      "red.99",
+      "violet.10",
+      "violet.20",
+      "violet.30",
+      "violet.40",
+      "violet.80",
+      "violet.90",
+      "violet.95",
+      "violet.99",
+      "redOrange.10",
+      "redOrange.20",
+      "redOrange.30",
+      "redOrange.40",
+      "redOrange.48",
+      "redOrange.50",
+      "redOrange.60",
+      "redOrange.70",
+      "redOrange.80",
+      "redOrange.90",
+      "redOrange.95",
+      "redOrange.99"
+    ],
+    "themeRadiusScale": {
+      "0": "0px",
+      "4": "4px",
+      "8": "8px",
+      "10": "10px",
+      "12": "12px",
+      "14": "14px",
+      "16": "16px",
+      "20": "20px",
+      "24": "24px",
+      "28": "28px",
+      "32": "32px",
+      "full": "9999px"
+    },
+    "fontLoading": {
+      "note": "Pretendard 글꼴 파일은 토큰에 포함되지 않음. core README 가 안내하는 스타일시트를 페이지에서 불러와야 함",
+      "source": "packages/core/README.ko.md",
+      "stylesheets": [
+        "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-jp-dynamic-subset.min.css",
+        "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css"
+      ]
+    }
+  },
+  "atomic": {
+    "blue.10": {
+      "type": "color",
+      "value": "#001536",
+      "usage": "Blue 팔레트 10 단계 — 시맨틱 토큰에서 참조하지 않음 (팔레트 원색)",
+      "cssVar": "--atomic-blue-10",
+      "usedBy": {
+        "light": [],
+        "dark": []
+      }
+    },
+    "blue.20": {
+      "type": "color",
+      "value": "#002966",
+      "usage": "Blue 팔레트 20 단계 — 시맨틱 토큰에서 참조하지 않음 (팔레트 원색)",
+      "cssVar": "--atomic-blue-20",
+      "usedBy": {
+        "light": [],
+        "dark": []
+      }
+    },
+    "blue.30": {
+      "type": "color",
+      "value": "#003E9C",
+      "usage": "Blue 팔레트 30 단계 — 시맨틱 토큰에서 참조하지 않음 (팔레트 원색)",
+      "cssVar": "--atomic-blue-30",
+      "usedBy": {
+        "light": [],
+        "dark": []
+      }
+    },
+    "blue.40": {
+      "type": "color",
+      "value": "#0054D1",
+      "usage": "Blue 팔레트 40 단계 — 시맨틱 토큰이 참조: surface.brand.heavy",
+      "cssVar": "--atomic-blue-40",
+      "usedBy": {
+        "light": ["surface.brand.heavy"],
+        "dark": []
+      }
+    },
+    "blue.45": {
+      "type": "color",
+      "value": "#005EEB",
+      "usage": "Blue 팔레트 45 단계 — 시맨틱 토큰이 참조: surface.brand.strong",
+      "cssVar": "--atomic-blue-45",
+      "usedBy": {
+        "light": ["surface.brand.strong"],
+        "dark": []
+      }
+    },
+    "blue.50": {
+      "type": "color",
+      "value": "#0066FF",
+      "usage": "Blue 팔레트 50 단계 — 시맨틱 토큰이 참조: foreground.brand.primary, surface.brand.primary, surface.brand.subtle 외 5개",
+      "cssVar": "--atomic-blue-50",
+      "usedBy": {
+        "light": [
+          "foreground.brand.primary",
+          "surface.brand.primary",
+          "surface.brand.subtle",
+          "line.brand.primary",
+          "line.brand.strong",
+          "line.brand.focus"
+        ],
+        "dark": ["foreground.brand.inverse", "surface.brand.heavy"]
+      }
+    },
+    "blue.55": {
+      "type": "color",
+      "value": "#1A75FF",
+      "usage": "Blue 팔레트 55 단계 — 시맨틱 토큰이 참조: surface.brand.strong",
+      "cssVar": "--atomic-blue-55",
+      "usedBy": {
+        "light": [],
+        "dark": ["surface.brand.strong"]
+      }
+    },
+    "blue.60": {
+      "type": "color",
+      "value": "#3385FF",
+      "usage": "Blue 팔레트 60 단계 — 시맨틱 토큰이 참조: foreground.brand.inverse, foreground.brand.primary, surface.brand.primary 외 4개",
+      "cssVar": "--atomic-blue-60",
+      "usedBy": {
+        "light": ["foreground.brand.inverse"],
+        "dark": [
+          "foreground.brand.primary",
+          "surface.brand.primary",
+          "surface.brand.subtle",
+          "line.brand.primary",
+          "line.brand.strong",
+          "line.brand.focus"
+        ]
+      }
+    },
+    "blue.65": {
+      "type": "color",
+      "value": "#4F95FF",
+      "usage": "Blue 팔레트 65 단계 — 시맨틱 토큰에서 참조하지 않음 (팔레트 원색)",
+      "cssVar": "--atomic-blue-65",
+      "usedBy": {
+        "light": [],
+        "dark": []
+      }
+    },
+    "blue.70": {
+      "type": "color",
+      "value": "#69A5FF",
+      "usage": "Blue 팔레트 70 단계 — 시맨틱 토큰에서 참조하지 않음 (팔레트 원색)",
+      "cssVar": "--atomic-blue-70",
+      "usedBy": {
+        "light": [],
+        "dark": []
+      }
+    },
+    "blue.80": {
+      "type": "color",
+      "value": "#9EC5FF",
+      "usage": "Blue 팔레트 80 단계 — 시맨틱 토큰에서 참조하지 않음 (팔레트 원색)",
+      "cssVar": "--atomic-blue-80",
+      "usedBy": {
+        "light": [],
+        "dark": []
+      }
+    },
+    "blue.90": {
+      "type": "color",
+      "value": "#C9DEFE",
+      "usage": "Blue 팔레트 90 단계 — 시맨틱 토큰에서 참조하지 않음 (팔레트 원색)",
+      "cssVar": "--atomic-blue-90",
+      "usedBy": {
+        "light": [],
+        "dark": []
+      }
+    },
+    "blue.95": {
+      "type": "color",
+      "value": "#EAF2FE",
+      "usage": "Blue 팔레트 95 단계 — 시맨틱 토큰에서 참조하지 않음 (팔레트 원색)",
+      "cssVar": "--atomic-blue-95",
+      "usedBy": {
+        "light": [],
+        "dark": []
+      }
+    },
+    "blue.99": {
+      "type": "color",
+      "value": "#F7FBFF",
+      "usage": "Blue 팔레트 99 단계 — 시맨틱 토큰에서 참조하지 않음 (팔레트 원색)",
+      "cssVar": "--atomic-blue-99",
+      "usedBy": {
+        "light": [],
+        "dark": []
+      }
+    },
+    "common.0": {
+      "type": "color",
+      "value": "#000000",
+      "usage": "공통(흑·백) 팔레트 0 단계 — 시맨틱 토큰이 참조: static.black, foreground.neutral.strong",
+      "cssVar": "--atomic-common-0",
+      "usedBy": {
+        "light": ["static.black", "foreground.neutral.strong"],
+        "dark": ["static.black"]
+      }
+    },
+    "common.100": {
+      "type": "color",
+      "value": "#ffffff",
+      "usage": "공통(흑·백) 팔레트 100 단계 — 시맨틱 토큰이 참조: static.white, background.neutral.primary, surface.neutral.primary 외 5개",
+      "cssVar": "--atomic-common-100",
+      "usedBy": {
+        "light": [
+          "static.white",
+          "background.neutral.primary",
+          "surface.neutral.primary",
+          "surface.elevated.primary",
+          "effect.transparent.primary",
+          "effect.transparent.secondary"
+        ],
+        "dark": [
+          "static.white",
+          "foreground.neutral.strong",
+          "surface.neutral.inverse"
+        ]
+      }
+    },
+    "coolNeutral.5": {
+      "type": "color",
+      "value": "#0F0F10",
+      "usage": "Cool Neutral 팔레트 5 단계 — 시맨틱 토큰이 참조: background.neutral.secondary",
+      "cssVar": "--atomic-coolNeutral-5",
+      "usedBy": {
+        "light": [],
+        "dark": ["background.neutral.secondary"]
+      }
+    },
+    "coolNeutral.7": {
+      "type": "color",
+      "value": "#141415",
+      "usage": "Cool Neutral 팔레트 7 단계 — 시맨틱 토큰이 참조: surface.elevated.secondary",
+      "cssVar": "--atomic-coolNeutral-7",
+      "usedBy": {
+        "light": [],
+        "dark": ["surface.elevated.secondary"]
+      }
+    },
+    "coolNeutral.10": {
+      "type": "color",
+      "value": "#171719",
+      "usage": "Cool Neutral 팔레트 10 단계 — 시맨틱 토큰이 참조: foreground.neutral.primary, effect.dimmer.primary, foreground.neutral.inverse",
+      "cssVar": "--atomic-coolNeutral-10",
+      "usedBy": {
+        "light": ["foreground.neutral.primary", "effect.dimmer.primary"],
+        "dark": ["foreground.neutral.inverse", "effect.dimmer.primary"]
+      }
+    },
+    "coolNeutral.15": {
+      "type": "color",
+      "value": "#1B1C1E",
+      "usage": "Cool Neutral 팔레트 15 단계 — 시맨틱 토큰이 참조: surface.neutral.inverse, background.neutral.primary, surface.neutral.primary",
+      "cssVar": "--atomic-coolNeutral-15",
+      "usedBy": {
+        "light": ["surface.neutral.inverse"],
+        "dark": ["background.neutral.primary", "surface.neutral.primary"]
+      }
+    },
+    "coolNeutral.17": {
+      "type": "color",
+      "value": "#212225",
+      "usage": "Cool Neutral 팔레트 17 단계 — 시맨틱 토큰이 참조: surface.elevated.primary, effect.transparent.primary, effect.transparent.secondary",
+      "cssVar": "--atomic-coolNeutral-17",
+      "usedBy": {
+        "light": [],
+        "dark": [
+          "surface.elevated.primary",
+          "effect.transparent.primary",
+          "effect.transparent.secondary"
+        ]
+      }
+    },
+    "coolNeutral.20": {
+      "type": "color",
+      "value": "#292A2D",
+      "usage": "Cool Neutral 팔레트 20 단계 — 시맨틱 토큰에서 참조하지 않음 (팔레트 원색)",
+      "cssVar": "--atomic-coolNeutral-20",
+      "usedBy": {
+        "light": [],
+        "dark": []
+      }
+    },
+    "coolNeutral.22": {
+      "type": "color",
+      "value": "#2E2F33",
+      "usage": "Cool Neutral 팔레트 22 단계 — 시맨틱 토큰이 참조: foreground.neutral.secondary, surface.disable.primary, line.neutral.tertiaryOpaque",
+      "cssVar": "--atomic-coolNeutral-22",
+      "usedBy": {
+        "light": ["foreground.neutral.secondary"],
+        "dark": ["surface.disable.primary", "line.neutral.tertiaryOpaque"]
+      }
+    },
+    "coolNeutral.23": {
+      "type": "color",
+      "value": "#333438",
+      "usage": "Cool Neutral 팔레트 23 단계 — 시맨틱 토큰이 참조: line.neutral.secondaryOpaque",
+      "cssVar": "--atomic-coolNeutral-23",
+      "usedBy": {
+        "light": [],
+        "dark": ["line.neutral.secondaryOpaque"]
+      }
+    },
+    "coolNeutral.25": {
+      "type": "color",
+      "value": "#37383C",
+      "usage": "Cool Neutral 팔레트 25 단계 — 시맨틱 토큰이 참조: foreground.neutral.tertiary, foreground.neutral.quaternary, foreground.disable.primary 외 1개",
+      "cssVar": "--atomic-coolNeutral-25",
+      "usedBy": {
+        "light": [
+          "foreground.neutral.tertiary",
+          "foreground.neutral.quaternary",
+          "foreground.disable.primary"
+        ],
+        "dark": ["line.neutral.primaryOpaque"]
+      }
+    },
+    "coolNeutral.30": {
+      "type": "color",
+      "value": "#46474C",
+      "usage": "Cool Neutral 팔레트 30 단계 — 시맨틱 토큰에서 참조하지 않음 (팔레트 원색)",
+      "cssVar": "--atomic-coolNeutral-30",
+      "usedBy": {
+        "light": [],
+        "dark": []
+      }
+    },
+    "coolNeutral.40": {
+      "type": "color",
+      "value": "#5A5C63",
+      "usage": "Cool Neutral 팔레트 40 단계 — 시맨틱 토큰이 참조: foreground.inactive.primary",
+      "cssVar": "--atomic-coolNeutral-40",
+      "usedBy": {
+        "light": [],
+        "dark": ["foreground.inactive.primary"]
+      }
+    },
+    "coolNeutral.50": {
+      "type": "color",
+      "value": "#70737C",
+      "usage": "Cool Neutral 팔레트 50 단계 — 시맨틱 토큰이 참조: surface.neutral.secondary, surface.neutral.tertiary, surface.neutral.strong 외 3개",
+      "cssVar": "--atomic-coolNeutral-50",
+      "usedBy": {
+        "light": [
+          "surface.neutral.secondary",
+          "surface.neutral.tertiary",
+          "surface.neutral.strong",
+          "line.neutral.primary",
+          "line.neutral.secondary",
+          "line.neutral.tertiary"
+        ],
+        "dark": [
+          "surface.neutral.secondary",
+          "surface.neutral.tertiary",
+          "surface.neutral.strong",
+          "line.neutral.primary",
+          "line.neutral.secondary",
+          "line.neutral.tertiary"
+        ]
+      }
+    },
+    "coolNeutral.60": {
+      "type": "color",
+      "value": "#878A93",
+      "usage": "Cool Neutral 팔레트 60 단계 — 시맨틱 토큰에서 참조하지 않음 (팔레트 원색)",
+      "cssVar": "--atomic-coolNeutral-60",
+      "usedBy": {
+        "light": [],
+        "dark": []
+      }
+    },
+    "coolNeutral.70": {
+      "type": "color",
+      "value": "#989BA2",
+      "usage": "Cool Neutral 팔레트 70 단계 — 시맨틱 토큰이 참조: foreground.inactive.primary, foreground.disable.primary",
+      "cssVar": "--atomic-coolNeutral-70",
+      "usedBy": {
+        "light": ["foreground.inactive.primary"],
+        "dark": ["foreground.disable.primary"]
+      }
+    },
+    "coolNeutral.80": {
+      "type": "color",
+      "value": "#AEB0B6",
+      "usage": "Cool Neutral 팔레트 80 단계 — 시맨틱 토큰이 참조: foreground.neutral.tertiary, foreground.neutral.quaternary",
+      "cssVar": "--atomic-coolNeutral-80",
+      "usedBy": {
+        "light": [],
+        "dark": ["foreground.neutral.tertiary", "foreground.neutral.quaternary"]
+      }
+    },
+    "coolNeutral.90": {
+      "type": "color",
+      "value": "#C2C4C8",
+      "usage": "Cool Neutral 팔레트 90 단계 — 시맨틱 토큰이 참조: foreground.neutral.secondary",
+      "cssVar": "--atomic-coolNeutral-90",
+      "usedBy": {
+        "light": [],
+        "dark": ["foreground.neutral.secondary"]
+      }
+    },
+    "coolNeutral.95": {
+      "type": "color",
+      "value": "#DBDCDF",
+      "usage": "Cool Neutral 팔레트 95 단계 — 시맨틱 토큰에서 참조하지 않음 (팔레트 원색)",
+      "cssVar": "--atomic-coolNeutral-95",
+      "usedBy": {
+        "light": [],
+        "dark": []
+      }
+    },
+    "coolNeutral.96": {
+      "type": "color",
+      "value": "#E1E2E4",
+      "usage": "Cool Neutral 팔레트 96 단계 — 시맨틱 토큰이 참조: line.neutral.primaryOpaque",
+      "cssVar": "--atomic-coolNeutral-96",
+      "usedBy": {
+        "light": ["line.neutral.primaryOpaque"],
+        "dark": []
+      }
+    },
+    "coolNeutral.97": {
+      "type": "color",
+      "value": "#EAEBEC",
+      "usage": "Cool Neutral 팔레트 97 단계 — 시맨틱 토큰이 참조: line.neutral.secondaryOpaque",
+      "cssVar": "--atomic-coolNeutral-97",
+      "usedBy": {
+        "light": ["line.neutral.secondaryOpaque"],
+        "dark": []
+      }
+    },
+    "coolNeutral.98": {
+      "type": "color",
+      "value": "#F4F4F5",
+      "usage": "Cool Neutral 팔레트 98 단계 — 시맨틱 토큰이 참조: surface.disable.primary, line.neutral.tertiaryOpaque",
+      "cssVar": "--atomic-coolNeutral-98",
+      "usedBy": {
+        "light": ["surface.disable.primary", "line.neutral.tertiaryOpaque"],
+        "dark": []
+      }
+    },
+    "coolNeutral.99": {
+      "type": "color",
+      "value": "#F7F7F8",
+      "usage": "Cool Neutral 팔레트 99 단계 — 시맨틱 토큰이 참조: foreground.neutral.inverse, background.neutral.secondary, surface.elevated.secondary 외 1개",
+      "cssVar": "--atomic-coolNeutral-99",
+      "usedBy": {
+        "light": [
+          "foreground.neutral.inverse",
+          "background.neutral.secondary",
+          "surface.elevated.secondary"
+        ],
+        "dark": ["foreground.neutral.primary"]
+      }
+    },
+    "cyan.10": {
+      "type": "color",
+      "value": "#00252B",
+      "usage": "Cyan 팔레트 10 단계 — 시맨틱 토큰에서 참조하지 않음 (팔레트 원색)",
+      "cssVar": "--atomic-cyan-10",
+      "usedBy": {
+        "light": [],
+        "dark": []
+      }
+    },
+    "cyan.20": {
+      "type": "color",
+      "value": "#004854",
+      "usage": "Cyan 팔레트 20 단계 — 시맨틱 토큰에서 참조하지 않음 (팔레트 원색)",
+      "cssVar": "--atomic-cyan-20",
+      "usedBy": {
+        "light": [],
+        "dark": []
+      }
+    },
+    "cyan.30": {
+      "type": "color",
+      "value": "#006F82",
+      "usage": "Cyan 팔레트 30 단계 — 시맨틱 토큰에서 참조하지 않음 (팔레트 원색)",
+      "cssVar": "--atomic-cyan-30",
+      "usedBy": {
+        "light": [],
+        "dark": []
+      }
+    },
+    "cyan.40": {
+      "type": "color",
+      "value": "#0098B2",
+      "usage": "Cyan 팔레트 40 단계 — 시맨틱 토큰이 참조: foreground.accent.cyan, line.accent.cyan",
+      "cssVar": "--atomic-cyan-40",
+      "usedBy": {
+        "light": ["foreground.accent.cyan", "line.accent.cyan"],
+        "dark": []
+      }
+    },
+    "cyan.50": {
+      "type": "color",
+      "value": "#00BDDE",
+      "usage": "Cyan 팔레트 50 단계 — 시맨틱 토큰이 참조: surface.accent.cyan, surface.accent.cyanOpaque, foreground.accent.cyan 외 1개",
+      "cssVar": "--atomic-cyan-50",
+      "usedBy": {
+        "light": ["surface.accent.cyan", "surface.accent.cyanOpaque"],
+        "dark": ["foreground.accent.cyan", "line.accent.cyan"]
+      }
+    },
+    "cyan.60": {
+      "type": "color",
+      "value": "#28D0ED",
+      "usage": "Cyan 팔레트 60 단계 — 시맨틱 토큰이 참조: surface.accent.cyan, surface.accent.cyanOpaque",
+      "cssVar": "--atomic-cyan-60",
+      "usedBy": {
+        "light": [],
+        "dark": ["surface.accent.cyan", "surface.accent.cyanOpaque"]
+      }
+    },
+    "cyan.70": {
+      "type": "color",
+      "value": "#57DFF7",
+      "usage": "Cyan 팔레트 70 단계 — 시맨틱 토큰에서 참조하지 않음 (팔레트 원색)",
+      "cssVar": "--atomic-cyan-70",
+      "usedBy": {
+        "light": [],
+        "dark": []
+      }
+    },
+    "cyan.80": {
+      "type": "color",
+      "value": "#8AEDFF",
+      "usage": "Cyan 팔레트 80 단계 — 시맨틱 토큰에서 참조하지 않음 (팔레트 원색)",
+      "cssVar": "--atomic-cyan-80",
+      "usedBy": {
+        "light": [],
+        "dark": []
+      }
+    },
+    "cyan.90": {
+      "type": "color",
+      "value": "#B5F4FF",
+      "usage": "Cyan 팔레트 90 단계 — 시맨틱 토큰에서 참조하지 않음 (팔레트 원색)",
+      "cssVar": "--atomic-cyan-90",
+      "usedBy": {
+        "light": [],
+        "dark": []
+      }
+    },
+    "cyan.95": {
+      "type": "color",
+      "value": "#DEFAFF",
+      "usage": "Cyan 팔레트 95 단계 — 시맨틱 토큰에서 참조하지 않음 (팔레트 원색)",
+      "cssVar": "--atomic-cyan-95",
+      "usedBy": {
+        "light": [],
+        "dark": []
+      }
+    },
+    "cyan.99": {
+      "type": "color",
+      "value": "#F7FEFF",
+      "usage": "Cyan 팔레트 99 단계 — 시맨틱 토큰에서 참조하지 않음 (팔레트 원색)",
+      "cssVar": "--atomic-cyan-99",
+      "usedBy": {
+        "light": [],
+        "dark": []
+      }
+    },
+    "green.10": {
+      "type": "color",
+      "value": "#00240C",
+      "usage": "Green 팔레트 10 단계 — 시맨틱 토큰에서 참조하지 않음 (팔레트 원색)",
+      "cssVar": "--atomic-green-10",
+      "usedBy": {
+        "light": [],
+        "dark": []
+      }
+    },
+    "green.20": {
+      "type": "color",
+      "value": "#004517",
+      "usage": "Green 팔레트 20 단계 — 시맨틱 토큰에서 참조하지 않음 (팔레트 원색)",
+      "cssVar": "--atomic-green-20",
+      "usedBy": {
+        "light": [],
+        "dark": []
+      }
+    },
+    "green.30": {
+      "type": "color",
+      "value": "#006E25",
+      "usage": "Green 팔레트 30 단계 — 시맨틱 토큰에서 참조하지 않음 (팔레트 원색)",
+      "cssVar": "--atomic-green-30",
+      "usedBy": {
+        "light": [],
+        "dark": []
+      }
+    },
+    "green.40": {
+      "type": "color",
+      "value": "#009632",
+      "usage": "Green 팔레트 40 단계 — 시맨틱 토큰에서 참조하지 않음 (팔레트 원색)",
+      "cssVar": "--atomic-green-40",
+      "usedBy": {
+        "light": [],
+        "dark": []
+      }
+    },
+    "green.50": {
+      "type": "color",
+      "value": "#00BF40",
+      "usage": "Green 팔레트 50 단계 — 시맨틱 토큰이 참조: foreground.positive.primary, surface.positive.primary, line.positive.primary",
+      "cssVar": "--atomic-green-50",
+      "usedBy": {
+        "light": [
+          "foreground.positive.primary",
+          "surface.positive.primary",
+          "line.positive.primary"
+        ],
+        "dark": []
+      }
+    },
+    "green.60": {
+      "type": "color",
+      "value": "#1ED45A",
+      "usage": "Green 팔레트 60 단계 — 시맨틱 토큰이 참조: foreground.positive.primary, surface.positive.primary, line.positive.primary",
+      "cssVar": "--atomic-green-60",
+      "usedBy": {
+        "light": [],
+        "dark": [
+          "foreground.positive.primary",
+          "surface.positive.primary",
+          "line.positive.primary"
+        ]
+      }
+    },
+    "green.70": {
+      "type": "color",
+      "value": "#49E57D",
+      "usage": "Green 팔레트 70 단계 — 시맨틱 토큰에서 참조하지 않음 (팔레트 원색)",
+      "cssVar": "--atomic-green-70",
+      "usedBy": {
+        "light": [],
+        "dark": []
+      }
+    },
+    "green.80": {
+      "type": "color",
+      "value": "#7DF5A5",
+      "usage": "Green 팔레트 80 단계 — 시맨틱 토큰에서 참조하지 않음 (팔레트 원색)",
+      "cssVar": "--atomic-green-80",
+      "usedBy": {
+        "light": [],
+        "dark": []
+      }
+    },
+    "green.90": {
+      "type": "color",
+      "value": "#ACFCC7",
+      "usage": "Green 팔레트 90 단계 — 시맨틱 토큰에서 참조하지 않음 (팔레트 원색)",
+      "cssVar": "--atomic-green-90",
+      "usedBy": {
+        "light": [],
+        "dark": []
+      }
+    },
+    "green.95": {
+      "type": "color",
+      "value": "#D9FFE6",
+      "usage": "Green 팔레트 95 단계 — 시맨틱 토큰에서 참조하지 않음 (팔레트 원색)",
+      "cssVar": "--atomic-green-95",
+      "usedBy": {
+        "light": [],
+        "dark": []
+      }
+    },
+    "green.99": {
+      "type": "color",
+      "value": "#F2FFF6",
+      "usage": "Green 팔레트 99 단계 — 시맨틱 토큰에서 참조하지 않음 (팔레트 원색)",
+      "cssVar": "--atomic-green-99",
+      "usedBy": {
+        "light": [],
+        "dark": []
+      }
+    },
+    "lightBlue.10": {
+      "type": "color",
+      "value": "#002130",
+      "usage": "Light Blue 팔레트 10 단계 — 시맨틱 토큰에서 참조하지 않음 (팔레트 원색)",
+      "cssVar": "--atomic-lightBlue-10",
+      "usedBy": {
+        "light": [],
+        "dark": []
+      }
+    },
+    "lightBlue.20": {
+      "type": "color",
+      "value": "#004261",
+      "usage": "Light Blue 팔레트 20 단계 — 시맨틱 토큰에서 참조하지 않음 (팔레트 원색)",
+      "cssVar": "--atomic-lightBlue-20",
+      "usedBy": {
+        "light": [],
+        "dark": []
+      }
+    },
+    "lightBlue.30": {
+      "type": "color",
+      "value": "#006796",
+      "usage": "Light Blue 팔레트 30 단계 — 시맨틱 토큰에서 참조하지 않음 (팔레트 원색)",
+      "cssVar": "--atomic-lightBlue-30",
+      "usedBy": {
+        "light": [],
+        "dark": []
+      }
+    },
+    "lightBlue.40": {
+      "type": "color",
+      "value": "#008DCF",
+      "usage": "Light Blue 팔레트 40 단계 — 시맨틱 토큰이 참조: foreground.accent.lightBlue, line.accent.lightBlue",
+      "cssVar": "--atomic-lightBlue-40",
+      "usedBy": {
+        "light": ["foreground.accent.lightBlue", "line.accent.lightBlue"],
+        "dark": []
+      }
+    },
+    "lightBlue.50": {
+      "type": "color",
+      "value": "#00AEFF",
+      "usage": "Light Blue 팔레트 50 단계 — 시맨틱 토큰이 참조: surface.accent.lightBlue, surface.accent.lightBlueOpaque, foreground.accent.lightBlue 외 1개",
+      "cssVar": "--atomic-lightBlue-50",
+      "usedBy": {
+        "light": ["surface.accent.lightBlue", "surface.accent.lightBlueOpaque"],
+        "dark": ["foreground.accent.lightBlue", "line.accent.lightBlue"]
+      }
+    },
+    "lightBlue.60": {
+      "type": "color",
+      "value": "#3DC2FF",
+      "usage": "Light Blue 팔레트 60 단계 — 시맨틱 토큰이 참조: surface.accent.lightBlue, surface.accent.lightBlueOpaque",
+      "cssVar": "--atomic-lightBlue-60",
+      "usedBy": {
+        "light": [],
+        "dark": ["surface.accent.lightBlue", "surface.accent.lightBlueOpaque"]
+      }
+    },
+    "lightBlue.70": {
+      "type": "color",
+      "value": "#70D2FF",
+      "usage": "Light Blue 팔레트 70 단계 — 시맨틱 토큰에서 참조하지 않음 (팔레트 원색)",
+      "cssVar": "--atomic-lightBlue-70",
+      "usedBy": {
+        "light": [],
+        "dark": []
+      }
+    },
+    "lightBlue.80": {
+      "type": "color",
+      "value": "#A1E1FF",
+      "usage": "Light Blue 팔레트 80 단계 — 시맨틱 토큰에서 참조하지 않음 (팔레트 원색)",
+      "cssVar": "--atomic-lightBlue-80",
+      "usedBy": {
+        "light": [],
+        "dark": []
+      }
+    },
+    "lightBlue.90": {
+      "type": "color",
+      "value": "#C4ECFE",
+      "usage": "Light Blue 팔레트 90 단계 — 시맨틱 토큰에서 참조하지 않음 (팔레트 원색)",
+      "cssVar": "--atomic-lightBlue-90",
+      "usedBy": {
+        "light": [],
+        "dark": []
+      }
+    },
+    "lightBlue.95": {
+      "type": "color",
+      "value": "#E5F6FE",
+      "usage": "Light Blue 팔레트 95 단계 — 시맨틱 토큰에서 참조하지 않음 (팔레트 원색)",
+      "cssVar": "--atomic-lightBlue-95",
+      "usedBy": {
+        "light": [],
+        "dark": []
+      }
+    },
+    "lightBlue.99": {
+      "type": "color",
+      "value": "#F7FDFF",
+      "usage": "Light Blue 팔레트 99 단계 — 시맨틱 토큰에서 참조하지 않음 (팔레트 원색)",
+      "cssVar": "--atomic-lightBlue-99",
+      "usedBy": {
+        "light": [],
+        "dark": []
+      }
+    },
+    "lime.10": {
+      "type": "color",
+      "value": "#112900",
+      "usage": "Lime 팔레트 10 단계 — 시맨틱 토큰에서 참조하지 않음 (팔레트 원색)",
+      "cssVar": "--atomic-lime-10",
+      "usedBy": {
+        "light": [],
+        "dark": []
+      }
+    },
+    "lime.20": {
+      "type": "color",
+      "value": "#225200",
+      "usage": "Lime 팔레트 20 단계 — 시맨틱 토큰에서 참조하지 않음 (팔레트 원색)",
+      "cssVar": "--atomic-lime-20",
+      "usedBy": {
+        "light": [],
+        "dark": []
+      }
+    },
+    "lime.30": {
+      "type": "color",
+      "value": "#347D00",
+      "usage": "Lime 팔레트 30 단계 — 시맨틱 토큰에서 참조하지 않음 (팔레트 원색)",
+      "cssVar": "--atomic-lime-30",
+      "usedBy": {
+        "light": [],
+        "dark": []
+      }
+    },
+    "lime.37": {
+      "type": "color",
+      "value": "#429E00",
+      "usage": "Lime 팔레트 37 단계 — 시맨틱 토큰이 참조: foreground.accent.lime, line.accent.lime",
+      "cssVar": "--atomic-lime-37",
+      "usedBy": {
+        "light": ["foreground.accent.lime", "line.accent.lime"],
+        "dark": []
+      }
+    },
+    "lime.40": {
+      "type": "color",
+      "value": "#48AD00",
+      "usage": "Lime 팔레트 40 단계 — 시맨틱 토큰에서 참조하지 않음 (팔레트 원색)",
+      "cssVar": "--atomic-lime-40",
+      "usedBy": {
+        "light": [],
+        "dark": []
+      }
+    },
+    "lime.50": {
+      "type": "color",
+      "value": "#58CF04",
+      "usage": "Lime 팔레트 50 단계 — 시맨틱 토큰이 참조: surface.accent.lime, surface.accent.limeOpaque, foreground.accent.lime 외 1개",
+      "cssVar": "--atomic-lime-50",
+      "usedBy": {
+        "light": ["surface.accent.lime", "surface.accent.limeOpaque"],
+        "dark": ["foreground.accent.lime", "line.accent.lime"]
+      }
+    },
+    "lime.60": {
+      "type": "color",
+      "value": "#6BE016",
+      "usage": "Lime 팔레트 60 단계 — 시맨틱 토큰이 참조: surface.accent.lime, surface.accent.limeOpaque",
+      "cssVar": "--atomic-lime-60",
+      "usedBy": {
+        "light": [],
+        "dark": ["surface.accent.lime", "surface.accent.limeOpaque"]
+      }
+    },
+    "lime.70": {
+      "type": "color",
+      "value": "#88F03E",
+      "usage": "Lime 팔레트 70 단계 — 시맨틱 토큰에서 참조하지 않음 (팔레트 원색)",
+      "cssVar": "--atomic-lime-70",
+      "usedBy": {
+        "light": [],
+        "dark": []
+      }
+    },
+    "lime.80": {
+      "type": "color",
+      "value": "#AEF779",
+      "usage": "Lime 팔레트 80 단계 — 시맨틱 토큰에서 참조하지 않음 (팔레트 원색)",
+      "cssVar": "--atomic-lime-80",
+      "usedBy": {
+        "light": [],
+        "dark": []
+      }
+    },
+    "lime.90": {
+      "type": "color",
+      "value": "#CCFCA9",
+      "usage": "Lime 팔레트 90 단계 — 시맨틱 토큰에서 참조하지 않음 (팔레트 원색)",
+      "cssVar": "--atomic-lime-90",
+      "usedBy": {
+        "light": [],
+        "dark": []
+      }
+    },
+    "lime.95": {
+      "type": "color",
+      "value": "#E6FFD4",
+      "usage": "Lime 팔레트 95 단계 — 시맨틱 토큰에서 참조하지 않음 (팔레트 원색)",
+      "cssVar": "--atomic-lime-95",
+      "usedBy": {
+        "light": [],
+        "dark": []
+      }
+    },
+    "lime.99": {
+      "type": "color",
+      "value": "#F8FFF2",
+      "usage": "Lime 팔레트 99 단계 — 시맨틱 토큰에서 참조하지 않음 (팔레트 원색)",
+      "cssVar": "--atomic-lime-99",
+      "usedBy": {
+        "light": [],
+        "dark": []
+      }
+    },
+    "neutral.5": {
+      "type": "color",
+      "value": "#0F0F0F",
+      "usage": "Neutral 팔레트 5 단계 — 시맨틱 토큰에서 참조하지 않음 (팔레트 원색)",
+      "cssVar": "--atomic-neutral-5",
+      "usedBy": {
+        "light": [],
+        "dark": []
+      }
+    },
+    "neutral.10": {
+      "type": "color",
+      "value": "#171717",
+      "usage": "Neutral 팔레트 10 단계 — 시맨틱 토큰이 참조: elevation.shadow.normal.xsmall, elevation.shadow.normal.small, elevation.shadow.normal.medium 외 9개",
+      "cssVar": "--atomic-neutral-10",
+      "usedBy": {
+        "light": [
+          "elevation.shadow.normal.xsmall",
+          "elevation.shadow.normal.small",
+          "elevation.shadow.normal.medium",
+          "elevation.shadow.normal.large",
+          "elevation.shadow.normal.xlarge",
+          "elevation.shadow.drop.xsmall",
+          "elevation.shadow.drop.small",
+          "elevation.shadow.drop.medium",
+          "elevation.shadow.drop.large",
+          "elevation.shadow.drop.xlarge",
+          "elevation.shadow.spread.small",
+          "elevation.shadow.spread.medium"
+        ],
+        "dark": [
+          "elevation.shadow.normal.xsmall",
+          "elevation.shadow.normal.small",
+          "elevation.shadow.normal.medium",
+          "elevation.shadow.normal.large",
+          "elevation.shadow.normal.xlarge",
+          "elevation.shadow.drop.xsmall",
+          "elevation.shadow.drop.small",
+          "elevation.shadow.drop.medium",
+          "elevation.shadow.drop.large",
+          "elevation.shadow.drop.xlarge",
+          "elevation.shadow.spread.small",
+          "elevation.shadow.spread.medium"
+        ]
+      }
+    },
+    "neutral.15": {
+      "type": "color",
+      "value": "#1C1C1C",
+      "usage": "Neutral 팔레트 15 단계 — 시맨틱 토큰에서 참조하지 않음 (팔레트 원색)",
+      "cssVar": "--atomic-neutral-15",
+      "usedBy": {
+        "light": [],
+        "dark": []
+      }
+    },
+    "neutral.20": {
+      "type": "color",
+      "value": "#2A2A2A",
+      "usage": "Neutral 팔레트 20 단계 — 시맨틱 토큰에서 참조하지 않음 (팔레트 원색)",
+      "cssVar": "--atomic-neutral-20",
+      "usedBy": {
+        "light": [],
+        "dark": []
+      }
+    },
+    "neutral.22": {
+      "type": "color",
+      "value": "#303030",
+      "usage": "Neutral 팔레트 22 단계 — 시맨틱 토큰에서 참조하지 않음 (팔레트 원색)",
+      "cssVar": "--atomic-neutral-22",
+      "usedBy": {
+        "light": [],
+        "dark": []
+      }
+    },
+    "neutral.30": {
+      "type": "color",
+      "value": "#474747",
+      "usage": "Neutral 팔레트 30 단계 — 시맨틱 토큰에서 참조하지 않음 (팔레트 원색)",
+      "cssVar": "--atomic-neutral-30",
+      "usedBy": {
+        "light": [],
+        "dark": []
+      }
+    },
+    "neutral.40": {
+      "type": "color",
+      "value": "#5C5C5C",
+      "usage": "Neutral 팔레트 40 단계 — 시맨틱 토큰에서 참조하지 않음 (팔레트 원색)",
+      "cssVar": "--atomic-neutral-40",
+      "usedBy": {
+        "light": [],
+        "dark": []
+      }
+    },
+    "neutral.50": {
+      "type": "color",
+      "value": "#737373",
+      "usage": "Neutral 팔레트 50 단계 — 시맨틱 토큰에서 참조하지 않음 (팔레트 원색)",
+      "cssVar": "--atomic-neutral-50",
+      "usedBy": {
+        "light": [],
+        "dark": []
+      }
+    },
+    "neutral.60": {
+      "type": "color",
+      "value": "#8A8A8A",
+      "usage": "Neutral 팔레트 60 단계 — 시맨틱 토큰에서 참조하지 않음 (팔레트 원색)",
+      "cssVar": "--atomic-neutral-60",
+      "usedBy": {
+        "light": [],
+        "dark": []
+      }
+    },
+    "neutral.70": {
+      "type": "color",
+      "value": "#9B9B9B",
+      "usage": "Neutral 팔레트 70 단계 — 시맨틱 토큰에서 참조하지 않음 (팔레트 원색)",
+      "cssVar": "--atomic-neutral-70",
+      "usedBy": {
+        "light": [],
+        "dark": []
+      }
+    },
+    "neutral.80": {
+      "type": "color",
+      "value": "#B0B0B0",
+      "usage": "Neutral 팔레트 80 단계 — 시맨틱 토큰에서 참조하지 않음 (팔레트 원색)",
+      "cssVar": "--atomic-neutral-80",
+      "usedBy": {
+        "light": [],
+        "dark": []
+      }
+    },
+    "neutral.90": {
+      "type": "color",
+      "value": "#C4C4C4",
+      "usage": "Neutral 팔레트 90 단계 — 시맨틱 토큰에서 참조하지 않음 (팔레트 원색)",
+      "cssVar": "--atomic-neutral-90",
+      "usedBy": {
+        "light": [],
+        "dark": []
+      }
+    },
+    "neutral.95": {
+      "type": "color",
+      "value": "#DCDCDC",
+      "usage": "Neutral 팔레트 95 단계 — 시맨틱 토큰에서 참조하지 않음 (팔레트 원색)",
+      "cssVar": "--atomic-neutral-95",
+      "usedBy": {
+        "light": [],
+        "dark": []
+      }
+    },
+    "neutral.99": {
+      "type": "color",
+      "value": "#F7F7F7",
+      "usage": "Neutral 팔레트 99 단계 — 시맨틱 토큰에서 참조하지 않음 (팔레트 원색)",
+      "cssVar": "--atomic-neutral-99",
+      "usedBy": {
+        "light": [],
+        "dark": []
+      }
+    },
+    "orange.10": {
+      "type": "color",
+      "value": "#361E00",
+      "usage": "Orange 팔레트 10 단계 — 시맨틱 토큰에서 참조하지 않음 (팔레트 원색)",
+      "cssVar": "--atomic-orange-10",
+      "usedBy": {
+        "light": [],
+        "dark": []
+      }
+    },
+    "orange.20": {
+      "type": "color",
+      "value": "#663A00",
+      "usage": "Orange 팔레트 20 단계 — 시맨틱 토큰에서 참조하지 않음 (팔레트 원색)",
+      "cssVar": "--atomic-orange-20",
+      "usedBy": {
+        "light": [],
+        "dark": []
+      }
+    },
+    "orange.30": {
+      "type": "color",
+      "value": "#9C5800",
+      "usage": "Orange 팔레트 30 단계 — 시맨틱 토큰에서 참조하지 않음 (팔레트 원색)",
+      "cssVar": "--atomic-orange-30",
+      "usedBy": {
+        "light": [],
+        "dark": []
+      }
+    },
+    "orange.39": {
+      "type": "color",
+      "value": "#D17600",
+      "usage": "Orange 팔레트 39 단계 — 시맨틱 토큰에서 참조하지 않음 (팔레트 원색)",
+      "cssVar": "--atomic-orange-39",
+      "usedBy": {
+        "light": [],
+        "dark": []
+      }
+    },
+    "orange.40": {
+      "type": "color",
+      "value": "#D47800",
+      "usage": "Orange 팔레트 40 단계 — 시맨틱 토큰에서 참조하지 않음 (팔레트 원색)",
+      "cssVar": "--atomic-orange-40",
+      "usedBy": {
+        "light": [],
+        "dark": []
+      }
+    },
+    "orange.50": {
+      "type": "color",
+      "value": "#FF9200",
+      "usage": "Orange 팔레트 50 단계 — 시맨틱 토큰이 참조: foreground.cautionary.primary, surface.cautionary.primary, line.cautionary.primary",
+      "cssVar": "--atomic-orange-50",
+      "usedBy": {
+        "light": [
+          "foreground.cautionary.primary",
+          "surface.cautionary.primary",
+          "line.cautionary.primary"
+        ],
+        "dark": []
+      }
+    },
+    "orange.60": {
+      "type": "color",
+      "value": "#FFA938",
+      "usage": "Orange 팔레트 60 단계 — 시맨틱 토큰이 참조: foreground.cautionary.primary, surface.cautionary.primary, line.cautionary.primary",
+      "cssVar": "--atomic-orange-60",
+      "usedBy": {
+        "light": [],
+        "dark": [
+          "foreground.cautionary.primary",
+          "surface.cautionary.primary",
+          "line.cautionary.primary"
+        ]
+      }
+    },
+    "orange.70": {
+      "type": "color",
+      "value": "#FFC06E",
+      "usage": "Orange 팔레트 70 단계 — 시맨틱 토큰에서 참조하지 않음 (팔레트 원색)",
+      "cssVar": "--atomic-orange-70",
+      "usedBy": {
+        "light": [],
+        "dark": []
+      }
+    },
+    "orange.80": {
+      "type": "color",
+      "value": "#FFD49C",
+      "usage": "Orange 팔레트 80 단계 — 시맨틱 토큰에서 참조하지 않음 (팔레트 원색)",
+      "cssVar": "--atomic-orange-80",
+      "usedBy": {
+        "light": [],
+        "dark": []
+      }
+    },
+    "orange.90": {
+      "type": "color",
+      "value": "#FEE6C6",
+      "usage": "Orange 팔레트 90 단계 — 시맨틱 토큰에서 참조하지 않음 (팔레트 원색)",
+      "cssVar": "--atomic-orange-90",
+      "usedBy": {
+        "light": [],
+        "dark": []
+      }
+    },
+    "orange.95": {
+      "type": "color",
+      "value": "#FEF4E6",
+      "usage": "Orange 팔레트 95 단계 — 시맨틱 토큰에서 참조하지 않음 (팔레트 원색)",
+      "cssVar": "--atomic-orange-95",
+      "usedBy": {
+        "light": [],
+        "dark": []
+      }
+    },
+    "orange.99": {
+      "type": "color",
+      "value": "#FFFCF7",
+      "usage": "Orange 팔레트 99 단계 — 시맨틱 토큰에서 참조하지 않음 (팔레트 원색)",
+      "cssVar": "--atomic-orange-99",
+      "usedBy": {
+        "light": [],
+        "dark": []
+      }
+    },
+    "pink.10": {
+      "type": "color",
+      "value": "#3D0133",
+      "usage": "Pink 팔레트 10 단계 — 시맨틱 토큰에서 참조하지 않음 (팔레트 원색)",
+      "cssVar": "--atomic-pink-10",
+      "usedBy": {
+        "light": [],
+        "dark": []
+      }
+    },
+    "pink.20": {
+      "type": "color",
+      "value": "#730560",
+      "usage": "Pink 팔레트 20 단계 — 시맨틱 토큰에서 참조하지 않음 (팔레트 원색)",
+      "cssVar": "--atomic-pink-20",
+      "usedBy": {
+        "light": [],
+        "dark": []
+      }
+    },
+    "pink.30": {
+      "type": "color",
+      "value": "#A81690",
+      "usage": "Pink 팔레트 30 단계 — 시맨틱 토큰에서 참조하지 않음 (팔레트 원색)",
+      "cssVar": "--atomic-pink-30",
+      "usedBy": {
+        "light": [],
+        "dark": []
+      }
+    },
+    "pink.40": {
+      "type": "color",
+      "value": "#D331B8",
+      "usage": "Pink 팔레트 40 단계 — 시맨틱 토큰에서 참조하지 않음 (팔레트 원색)",
+      "cssVar": "--atomic-pink-40",
+      "usedBy": {
+        "light": [],
+        "dark": []
+      }
+    },
+    "pink.46": {
+      "type": "color",
+      "value": "#E846CD",
+      "usage": "Pink 팔레트 46 단계 — 시맨틱 토큰이 참조: foreground.accent.pink, line.accent.pink",
+      "cssVar": "--atomic-pink-46",
+      "usedBy": {
+        "light": ["foreground.accent.pink", "line.accent.pink"],
+        "dark": []
+      }
+    },
+    "pink.50": {
+      "type": "color",
+      "value": "#F553DA",
+      "usage": "Pink 팔레트 50 단계 — 시맨틱 토큰이 참조: surface.accent.pink, surface.accent.pinkOpaque",
+      "cssVar": "--atomic-pink-50",
+      "usedBy": {
+        "light": ["surface.accent.pink", "surface.accent.pinkOpaque"],
+        "dark": []
+      }
+    },
+    "pink.60": {
+      "type": "color",
+      "value": "#FA73E3",
+      "usage": "Pink 팔레트 60 단계 — 시맨틱 토큰이 참조: foreground.accent.pink, surface.accent.pink, surface.accent.pinkOpaque 외 1개",
+      "cssVar": "--atomic-pink-60",
+      "usedBy": {
+        "light": [],
+        "dark": [
+          "foreground.accent.pink",
+          "surface.accent.pink",
+          "surface.accent.pinkOpaque",
+          "line.accent.pink"
+        ]
+      }
+    },
+    "pink.70": {
+      "type": "color",
+      "value": "#FF94ED",
+      "usage": "Pink 팔레트 70 단계 — 시맨틱 토큰에서 참조하지 않음 (팔레트 원색)",
+      "cssVar": "--atomic-pink-70",
+      "usedBy": {
+        "light": [],
+        "dark": []
+      }
+    },
+    "pink.80": {
+      "type": "color",
+      "value": "#FFB8F3",
+      "usage": "Pink 팔레트 80 단계 — 시맨틱 토큰에서 참조하지 않음 (팔레트 원색)",
+      "cssVar": "--atomic-pink-80",
+      "usedBy": {
+        "light": [],
+        "dark": []
+      }
+    },
+    "pink.90": {
+      "type": "color",
+      "value": "#FED3F7",
+      "usage": "Pink 팔레트 90 단계 — 시맨틱 토큰에서 참조하지 않음 (팔레트 원색)",
+      "cssVar": "--atomic-pink-90",
+      "usedBy": {
+        "light": [],
+        "dark": []
+      }
+    },
+    "pink.95": {
+      "type": "color",
+      "value": "#FEECFB",
+      "usage": "Pink 팔레트 95 단계 — 시맨틱 토큰에서 참조하지 않음 (팔레트 원색)",
+      "cssVar": "--atomic-pink-95",
+      "usedBy": {
+        "light": [],
+        "dark": []
+      }
+    },
+    "pink.99": {
+      "type": "color",
+      "value": "#FFFAFE",
+      "usage": "Pink 팔레트 99 단계 — 시맨틱 토큰에서 참조하지 않음 (팔레트 원색)",
+      "cssVar": "--atomic-pink-99",
+      "usedBy": {
+        "light": [],
+        "dark": []
+      }
+    },
+    "purple.10": {
+      "type": "color",
+      "value": "#290247",
+      "usage": "Purple 팔레트 10 단계 — 시맨틱 토큰에서 참조하지 않음 (팔레트 원색)",
+      "cssVar": "--atomic-purple-10",
+      "usedBy": {
+        "light": [],
+        "dark": []
+      }
+    },
+    "purple.20": {
+      "type": "color",
+      "value": "#580A7D",
+      "usage": "Purple 팔레트 20 단계 — 시맨틱 토큰에서 참조하지 않음 (팔레트 원색)",
+      "cssVar": "--atomic-purple-20",
+      "usedBy": {
+        "light": [],
+        "dark": []
+      }
+    },
+    "purple.30": {
+      "type": "color",
+      "value": "#861CB8",
+      "usage": "Purple 팔레트 30 단계 — 시맨틱 토큰에서 참조하지 않음 (팔레트 원색)",
+      "cssVar": "--atomic-purple-30",
+      "usedBy": {
+        "light": [],
+        "dark": []
+      }
+    },
+    "purple.40": {
+      "type": "color",
+      "value": "#AD36E3",
+      "usage": "Purple 팔레트 40 단계 — 시맨틱 토큰이 참조: foreground.accent.purple, line.accent.purple",
+      "cssVar": "--atomic-purple-40",
+      "usedBy": {
+        "light": ["foreground.accent.purple", "line.accent.purple"],
+        "dark": []
+      }
+    },
+    "purple.50": {
+      "type": "color",
+      "value": "#CB59FF",
+      "usage": "Purple 팔레트 50 단계 — 시맨틱 토큰이 참조: surface.accent.purple, surface.accent.purpleOpaque",
+      "cssVar": "--atomic-purple-50",
+      "usedBy": {
+        "light": ["surface.accent.purple", "surface.accent.purpleOpaque"],
+        "dark": []
+      }
+    },
+    "purple.60": {
+      "type": "color",
+      "value": "#D478FF",
+      "usage": "Purple 팔레트 60 단계 — 시맨틱 토큰이 참조: foreground.accent.purple, surface.accent.purple, surface.accent.purpleOpaque 외 1개",
+      "cssVar": "--atomic-purple-60",
+      "usedBy": {
+        "light": [],
+        "dark": [
+          "foreground.accent.purple",
+          "surface.accent.purple",
+          "surface.accent.purpleOpaque",
+          "line.accent.purple"
+        ]
+      }
+    },
+    "purple.70": {
+      "type": "color",
+      "value": "#DE96FF",
+      "usage": "Purple 팔레트 70 단계 — 시맨틱 토큰에서 참조하지 않음 (팔레트 원색)",
+      "cssVar": "--atomic-purple-70",
+      "usedBy": {
+        "light": [],
+        "dark": []
+      }
+    },
+    "purple.80": {
+      "type": "color",
+      "value": "#E9BAFF",
+      "usage": "Purple 팔레트 80 단계 — 시맨틱 토큰에서 참조하지 않음 (팔레트 원색)",
+      "cssVar": "--atomic-purple-80",
+      "usedBy": {
+        "light": [],
+        "dark": []
+      }
+    },
+    "purple.90": {
+      "type": "color",
+      "value": "#F2D6FF",
+      "usage": "Purple 팔레트 90 단계 — 시맨틱 토큰에서 참조하지 않음 (팔레트 원색)",
+      "cssVar": "--atomic-purple-90",
+      "usedBy": {
+        "light": [],
+        "dark": []
+      }
+    },
+    "purple.95": {
+      "type": "color",
+      "value": "#F9EDFF",
+      "usage": "Purple 팔레트 95 단계 — 시맨틱 토큰에서 참조하지 않음 (팔레트 원색)",
+      "cssVar": "--atomic-purple-95",
+      "usedBy": {
+        "light": [],
+        "dark": []
+      }
+    },
+    "purple.99": {
+      "type": "color",
+      "value": "#FEFBFF",
+      "usage": "Purple 팔레트 99 단계 — 시맨틱 토큰에서 참조하지 않음 (팔레트 원색)",
+      "cssVar": "--atomic-purple-99",
+      "usedBy": {
+        "light": [],
+        "dark": []
+      }
+    },
+    "red.10": {
+      "type": "color",
+      "value": "#3B0101",
+      "usage": "Red 팔레트 10 단계 — 시맨틱 토큰에서 참조하지 않음 (팔레트 원색)",
+      "cssVar": "--atomic-red-10",
+      "usedBy": {
+        "light": [],
+        "dark": []
+      }
+    },
+    "red.20": {
+      "type": "color",
+      "value": "#730303",
+      "usage": "Red 팔레트 20 단계 — 시맨틱 토큰에서 참조하지 않음 (팔레트 원색)",
+      "cssVar": "--atomic-red-20",
+      "usedBy": {
+        "light": [],
+        "dark": []
+      }
+    },
+    "red.30": {
+      "type": "color",
+      "value": "#B00C0C",
+      "usage": "Red 팔레트 30 단계 — 시맨틱 토큰에서 참조하지 않음 (팔레트 원색)",
+      "cssVar": "--atomic-red-30",
+      "usedBy": {
+        "light": [],
+        "dark": []
+      }
+    },
+    "red.40": {
+      "type": "color",
+      "value": "#E52222",
+      "usage": "Red 팔레트 40 단계 — 시맨틱 토큰이 참조: foreground.negative.strong",
+      "cssVar": "--atomic-red-40",
+      "usedBy": {
+        "light": ["foreground.negative.strong"],
+        "dark": []
+      }
+    },
+    "red.50": {
+      "type": "color",
+      "value": "#FF4242",
+      "usage": "Red 팔레트 50 단계 — 시맨틱 토큰이 참조: foreground.negative.primary, surface.negative.primary, surface.negative.strong 외 3개",
+      "cssVar": "--atomic-red-50",
+      "usedBy": {
+        "light": [
+          "foreground.negative.primary",
+          "surface.negative.primary",
+          "surface.negative.strong",
+          "line.negative.primary",
+          "line.negative.strong",
+          "line.negative.focus"
+        ],
+        "dark": []
+      }
+    },
+    "red.60": {
+      "type": "color",
+      "value": "#FF6363",
+      "usage": "Red 팔레트 60 단계 — 시맨틱 토큰이 참조: foreground.negative.primary, foreground.negative.strong, surface.negative.primary 외 4개",
+      "cssVar": "--atomic-red-60",
+      "usedBy": {
+        "light": [],
+        "dark": [
+          "foreground.negative.primary",
+          "foreground.negative.strong",
+          "surface.negative.primary",
+          "surface.negative.strong",
+          "line.negative.primary",
+          "line.negative.strong",
+          "line.negative.focus"
+        ]
+      }
+    },
+    "red.70": {
+      "type": "color",
+      "value": "#FF8C8C",
+      "usage": "Red 팔레트 70 단계 — 시맨틱 토큰에서 참조하지 않음 (팔레트 원색)",
+      "cssVar": "--atomic-red-70",
+      "usedBy": {
+        "light": [],
+        "dark": []
+      }
+    },
+    "red.80": {
+      "type": "color",
+      "value": "#FFB5B5",
+      "usage": "Red 팔레트 80 단계 — 시맨틱 토큰에서 참조하지 않음 (팔레트 원색)",
+      "cssVar": "--atomic-red-80",
+      "usedBy": {
+        "light": [],
+        "dark": []
+      }
+    },
+    "red.90": {
+      "type": "color",
+      "value": "#FED5D5",
+      "usage": "Red 팔레트 90 단계 — 시맨틱 토큰에서 참조하지 않음 (팔레트 원색)",
+      "cssVar": "--atomic-red-90",
+      "usedBy": {
+        "light": [],
+        "dark": []
+      }
+    },
+    "red.95": {
+      "type": "color",
+      "value": "#FEECEC",
+      "usage": "Red 팔레트 95 단계 — 시맨틱 토큰에서 참조하지 않음 (팔레트 원색)",
+      "cssVar": "--atomic-red-95",
+      "usedBy": {
+        "light": [],
+        "dark": []
+      }
+    },
+    "red.99": {
+      "type": "color",
+      "value": "#FFFAFA",
+      "usage": "Red 팔레트 99 단계 — 시맨틱 토큰에서 참조하지 않음 (팔레트 원색)",
+      "cssVar": "--atomic-red-99",
+      "usedBy": {
+        "light": [],
+        "dark": []
+      }
+    },
+    "violet.10": {
+      "type": "color",
+      "value": "#11024D",
+      "usage": "Violet 팔레트 10 단계 — 시맨틱 토큰에서 참조하지 않음 (팔레트 원색)",
+      "cssVar": "--atomic-violet-10",
+      "usedBy": {
+        "light": [],
+        "dark": []
+      }
+    },
+    "violet.20": {
+      "type": "color",
+      "value": "#23098F",
+      "usage": "Violet 팔레트 20 단계 — 시맨틱 토큰에서 참조하지 않음 (팔레트 원색)",
+      "cssVar": "--atomic-violet-20",
+      "usedBy": {
+        "light": [],
+        "dark": []
+      }
+    },
+    "violet.30": {
+      "type": "color",
+      "value": "#3A16C9",
+      "usage": "Violet 팔레트 30 단계 — 시맨틱 토큰에서 참조하지 않음 (팔레트 원색)",
+      "cssVar": "--atomic-violet-30",
+      "usedBy": {
+        "light": [],
+        "dark": []
+      }
+    },
+    "violet.40": {
+      "type": "color",
+      "value": "#4F29E5",
+      "usage": "Violet 팔레트 40 단계 — 시맨틱 토큰에서 참조하지 않음 (팔레트 원색)",
+      "cssVar": "--atomic-violet-40",
+      "usedBy": {
+        "light": [],
+        "dark": []
+      }
+    },
+    "violet.45": {
+      "type": "color",
+      "value": "#5B37ED",
+      "usage": "Violet 팔레트 45 단계 — 시맨틱 토큰이 참조: foreground.accent.violet, line.accent.violet",
+      "cssVar": "--atomic-violet-45",
+      "usedBy": {
+        "light": ["foreground.accent.violet", "line.accent.violet"],
+        "dark": []
+      }
+    },
+    "violet.50": {
+      "type": "color",
+      "value": "#6541F2",
+      "usage": "Violet 팔레트 50 단계 — 시맨틱 토큰이 참조: surface.accent.violet, surface.accent.violetOpaque",
+      "cssVar": "--atomic-violet-50",
+      "usedBy": {
+        "light": ["surface.accent.violet", "surface.accent.violetOpaque"],
+        "dark": []
+      }
+    },
+    "violet.60": {
+      "type": "color",
+      "value": "#7D5EF7",
+      "usage": "Violet 팔레트 60 단계 — 시맨틱 토큰이 참조: surface.accent.violet, surface.accent.violetOpaque",
+      "cssVar": "--atomic-violet-60",
+      "usedBy": {
+        "light": [],
+        "dark": ["surface.accent.violet", "surface.accent.violetOpaque"]
+      }
+    },
+    "violet.70": {
+      "type": "color",
+      "value": "#9E86FC",
+      "usage": "Violet 팔레트 70 단계 — 시맨틱 토큰이 참조: foreground.accent.violet, line.accent.violet",
+      "cssVar": "--atomic-violet-70",
+      "usedBy": {
+        "light": [],
+        "dark": ["foreground.accent.violet", "line.accent.violet"]
+      }
+    },
+    "violet.80": {
+      "type": "color",
+      "value": "#C0B0FF",
+      "usage": "Violet 팔레트 80 단계 — 시맨틱 토큰에서 참조하지 않음 (팔레트 원색)",
+      "cssVar": "--atomic-violet-80",
+      "usedBy": {
+        "light": [],
+        "dark": []
+      }
+    },
+    "violet.90": {
+      "type": "color",
+      "value": "#DBD3FE",
+      "usage": "Violet 팔레트 90 단계 — 시맨틱 토큰에서 참조하지 않음 (팔레트 원색)",
+      "cssVar": "--atomic-violet-90",
+      "usedBy": {
+        "light": [],
+        "dark": []
+      }
+    },
+    "violet.95": {
+      "type": "color",
+      "value": "#F0ECFE",
+      "usage": "Violet 팔레트 95 단계 — 시맨틱 토큰에서 참조하지 않음 (팔레트 원색)",
+      "cssVar": "--atomic-violet-95",
+      "usedBy": {
+        "light": [],
+        "dark": []
+      }
+    },
+    "violet.99": {
+      "type": "color",
+      "value": "#FBFAFF",
+      "usage": "Violet 팔레트 99 단계 — 시맨틱 토큰에서 참조하지 않음 (팔레트 원색)",
+      "cssVar": "--atomic-violet-99",
+      "usedBy": {
+        "light": [],
+        "dark": []
+      }
+    },
+    "redOrange.10": {
+      "type": "color",
+      "value": "#290F00",
+      "usage": "Red Orange 팔레트 10 단계 — 시맨틱 토큰에서 참조하지 않음 (팔레트 원색)",
+      "cssVar": "--atomic-redOrange-10",
+      "usedBy": {
+        "light": [],
+        "dark": []
+      }
+    },
+    "redOrange.20": {
+      "type": "color",
+      "value": "#592100",
+      "usage": "Red Orange 팔레트 20 단계 — 시맨틱 토큰에서 참조하지 않음 (팔레트 원색)",
+      "cssVar": "--atomic-redOrange-20",
+      "usedBy": {
+        "light": [],
+        "dark": []
+      }
+    },
+    "redOrange.30": {
+      "type": "color",
+      "value": "#913500",
+      "usage": "Red Orange 팔레트 30 단계 — 시맨틱 토큰에서 참조하지 않음 (팔레트 원색)",
+      "cssVar": "--atomic-redOrange-30",
+      "usedBy": {
+        "light": [],
+        "dark": []
+      }
+    },
+    "redOrange.40": {
+      "type": "color",
+      "value": "#C94A00",
+      "usage": "Red Orange 팔레트 40 단계 — 시맨틱 토큰에서 참조하지 않음 (팔레트 원색)",
+      "cssVar": "--atomic-redOrange-40",
+      "usedBy": {
+        "light": [],
+        "dark": []
+      }
+    },
+    "redOrange.48": {
+      "type": "color",
+      "value": "#F55A00",
+      "usage": "Red Orange 팔레트 48 단계 — 시맨틱 토큰에서 참조하지 않음 (팔레트 원색)",
+      "cssVar": "--atomic-redOrange-48",
+      "usedBy": {
+        "light": [],
+        "dark": []
+      }
+    },
+    "redOrange.50": {
+      "type": "color",
+      "value": "#FF5E00",
+      "usage": "Red Orange 팔레트 50 단계 — 시맨틱 토큰에서 참조하지 않음 (팔레트 원색)",
+      "cssVar": "--atomic-redOrange-50",
+      "usedBy": {
+        "light": [],
+        "dark": []
+      }
+    },
+    "redOrange.60": {
+      "type": "color",
+      "value": "#FF7B2E",
+      "usage": "Red Orange 팔레트 60 단계 — 시맨틱 토큰에서 참조하지 않음 (팔레트 원색)",
+      "cssVar": "--atomic-redOrange-60",
+      "usedBy": {
+        "light": [],
+        "dark": []
+      }
+    },
+    "redOrange.70": {
+      "type": "color",
+      "value": "#FF9B61",
+      "usage": "Red Orange 팔레트 70 단계 — 시맨틱 토큰에서 참조하지 않음 (팔레트 원색)",
+      "cssVar": "--atomic-redOrange-70",
+      "usedBy": {
+        "light": [],
+        "dark": []
+      }
+    },
+    "redOrange.80": {
+      "type": "color",
+      "value": "#FFBD96",
+      "usage": "Red Orange 팔레트 80 단계 — 시맨틱 토큰에서 참조하지 않음 (팔레트 원색)",
+      "cssVar": "--atomic-redOrange-80",
+      "usedBy": {
+        "light": [],
+        "dark": []
+      }
+    },
+    "redOrange.90": {
+      "type": "color",
+      "value": "#FED9C4",
+      "usage": "Red Orange 팔레트 90 단계 — 시맨틱 토큰에서 참조하지 않음 (팔레트 원색)",
+      "cssVar": "--atomic-redOrange-90",
+      "usedBy": {
+        "light": [],
+        "dark": []
+      }
+    },
+    "redOrange.95": {
+      "type": "color",
+      "value": "#FEEEE5",
+      "usage": "Red Orange 팔레트 95 단계 — 시맨틱 토큰에서 참조하지 않음 (팔레트 원색)",
+      "cssVar": "--atomic-redOrange-95",
+      "usedBy": {
+        "light": [],
+        "dark": []
+      }
+    },
+    "redOrange.99": {
+      "type": "color",
+      "value": "#FFFAF7",
+      "usage": "Red Orange 팔레트 99 단계 — 시맨틱 토큰에서 참조하지 않음 (팔레트 원색)",
+      "cssVar": "--atomic-redOrange-99",
+      "usedBy": {
+        "light": [],
+        "dark": []
+      }
+    }
+  },
+  "opacity": {
+    "0": {
+      "value": 0,
+      "alphaHex": "00",
+      "usage": "투명도 0 — 시맨틱 토큰에서 참조하지 않음",
+      "cssVar": "--opacity-0",
+      "usedBy": {
+        "light": [],
+        "dark": []
+      }
+    },
+    "5": {
+      "value": 0.05,
+      "alphaHex": "0D",
+      "usage": "투명도 0.05 — 시맨틱 토큰이 참조: surface.neutral.tertiary, surface.brand.subtle",
+      "cssVar": "--opacity-5",
+      "usedBy": {
+        "light": ["surface.neutral.tertiary", "surface.brand.subtle"],
+        "dark": ["surface.brand.subtle"]
+      }
+    },
+    "8": {
+      "value": 0.08,
+      "alphaHex": "14",
+      "usage": "투명도 0.08 — 시맨틱 토큰이 참조: surface.neutral.secondary, surface.positive.primary, surface.cautionary.primary 외 9개",
+      "cssVar": "--opacity-8",
+      "usedBy": {
+        "light": [
+          "surface.neutral.secondary",
+          "surface.positive.primary",
+          "surface.cautionary.primary",
+          "surface.negative.primary",
+          "surface.accent.lime",
+          "surface.accent.cyan",
+          "surface.accent.lightBlue",
+          "surface.accent.violet",
+          "surface.accent.purple",
+          "surface.accent.pink",
+          "line.neutral.tertiary",
+          "effect.transparent.primary"
+        ],
+        "dark": [
+          "surface.positive.primary",
+          "surface.cautionary.primary",
+          "surface.negative.primary",
+          "surface.accent.lime",
+          "surface.accent.cyan",
+          "surface.accent.lightBlue",
+          "surface.accent.violet",
+          "surface.accent.purple",
+          "surface.accent.pink"
+        ]
+      }
+    },
+    "12": {
+      "value": 0.12,
+      "alphaHex": "1F",
+      "usage": "투명도 0.12 — 시맨틱 토큰이 참조: surface.negative.strong, line.brand.focus, line.negative.focus 외 1개",
+      "cssVar": "--opacity-12",
+      "usedBy": {
+        "light": [
+          "surface.negative.strong",
+          "line.brand.focus",
+          "line.negative.focus"
+        ],
+        "dark": [
+          "surface.neutral.tertiary",
+          "line.brand.focus",
+          "line.negative.focus"
+        ]
+      }
+    },
+    "16": {
+      "value": 0.16,
+      "alphaHex": "29",
+      "usage": "투명도 0.16 — 시맨틱 토큰이 참조: foreground.disable.primary, surface.neutral.strong, line.neutral.secondary",
+      "cssVar": "--opacity-16",
+      "usedBy": {
+        "light": [
+          "foreground.disable.primary",
+          "surface.neutral.strong",
+          "line.neutral.secondary"
+        ],
+        "dark": ["foreground.disable.primary"]
+      }
+    },
+    "22": {
+      "value": 0.22,
+      "alphaHex": "38",
+      "usage": "투명도 0.22 — 시맨틱 토큰이 참조: line.neutral.primary, surface.neutral.secondary, surface.negative.strong 외 1개",
+      "cssVar": "--opacity-22",
+      "usedBy": {
+        "light": ["line.neutral.primary"],
+        "dark": [
+          "surface.neutral.secondary",
+          "surface.negative.strong",
+          "line.neutral.tertiary"
+        ]
+      }
+    },
+    "28": {
+      "value": 0.28,
+      "alphaHex": "47",
+      "usage": "투명도 0.28 — 시맨틱 토큰이 참조: foreground.neutral.quaternary, line.brand.primary, effect.transparent.secondary 외 2개",
+      "cssVar": "--opacity-28",
+      "usedBy": {
+        "light": [
+          "foreground.neutral.quaternary",
+          "line.brand.primary",
+          "effect.transparent.secondary"
+        ],
+        "dark": [
+          "foreground.neutral.quaternary",
+          "surface.neutral.strong",
+          "line.neutral.secondary",
+          "line.brand.primary"
+        ]
+      }
+    },
+    "35": {
+      "value": 0.35,
+      "alphaHex": "59",
+      "usage": "투명도 0.35 — 시맨틱 토큰에서 참조하지 않음",
+      "cssVar": "--opacity-35",
+      "usedBy": {
+        "light": [],
+        "dark": []
+      }
+    },
+    "43": {
+      "value": 0.43,
+      "alphaHex": "6E",
+      "usage": "투명도 0.43 — 시맨틱 토큰이 참조: line.brand.strong, line.cautionary.primary, line.positive.primary 외 7개",
+      "cssVar": "--opacity-43",
+      "usedBy": {
+        "light": [
+          "line.brand.strong",
+          "line.cautionary.primary",
+          "line.positive.primary",
+          "line.negative.primary",
+          "line.accent.lime",
+          "line.accent.cyan",
+          "line.accent.lightBlue",
+          "line.accent.violet",
+          "line.accent.purple",
+          "line.accent.pink"
+        ],
+        "dark": [
+          "line.brand.strong",
+          "line.cautionary.primary",
+          "line.positive.primary",
+          "line.negative.primary",
+          "line.accent.lime",
+          "line.accent.cyan",
+          "line.accent.lightBlue",
+          "line.accent.violet",
+          "line.accent.purple",
+          "line.accent.pink"
+        ]
+      }
+    },
+    "52": {
+      "value": 0.52,
+      "alphaHex": "85",
+      "usage": "투명도 0.52 — 시맨틱 토큰이 참조: line.negative.strong, effect.dimmer.primary",
+      "cssVar": "--opacity-52",
+      "usedBy": {
+        "light": ["line.negative.strong", "effect.dimmer.primary"],
+        "dark": ["line.negative.strong"]
+      }
+    },
+    "61": {
+      "value": 0.61,
+      "alphaHex": "9C",
+      "usage": "투명도 0.61 — 시맨틱 토큰이 참조: foreground.neutral.tertiary, effect.transparent.primary, effect.transparent.secondary",
+      "cssVar": "--opacity-61",
+      "usedBy": {
+        "light": ["foreground.neutral.tertiary"],
+        "dark": [
+          "foreground.neutral.tertiary",
+          "effect.transparent.primary",
+          "effect.transparent.secondary"
+        ]
+      }
+    },
+    "74": {
+      "value": 0.74,
+      "alphaHex": "BD",
+      "usage": "투명도 0.74 — 시맨틱 토큰이 참조: effect.dimmer.primary",
+      "cssVar": "--opacity-74",
+      "usedBy": {
+        "light": [],
+        "dark": ["effect.dimmer.primary"]
+      }
+    },
+    "88": {
+      "value": 0.88,
+      "alphaHex": "E0",
+      "usage": "투명도 0.88 — 시맨틱 토큰이 참조: foreground.neutral.secondary",
+      "cssVar": "--opacity-88",
+      "usedBy": {
+        "light": ["foreground.neutral.secondary"],
+        "dark": ["foreground.neutral.secondary"]
+      }
+    },
+    "97": {
+      "value": 0.97,
+      "alphaHex": "F7",
+      "usage": "투명도 0.97 — 시맨틱 토큰에서 참조하지 않음",
+      "cssVar": "--opacity-97",
+      "usedBy": {
+        "light": [],
+        "dark": []
+      }
+    },
+    "100": {
+      "value": 1,
+      "alphaHex": "FF",
+      "usage": "투명도 1 — 시맨틱 토큰에서 참조하지 않음",
+      "cssVar": "--opacity-100",
+      "usedBy": {
+        "light": [],
+        "dark": []
+      }
+    }
+  },
+  "semantic": {
+    "static.white": {
+      "type": "color",
+      "usage": "테마와 무관하게 고정된 색. 테마가 바뀌어도 대비를 유지해야 하는 요소 — 고정 흰색",
+      "cssVar": "--semantic-static-white",
+      "light": {
+        "value": "#ffffff",
+        "atomic": "common.100"
+      },
+      "dark": {
+        "value": "#ffffff",
+        "atomic": "common.100"
+      }
+    },
+    "static.black": {
+      "type": "color",
+      "usage": "테마와 무관하게 고정된 색. 테마가 바뀌어도 대비를 유지해야 하는 요소 — 고정 검은색",
+      "cssVar": "--semantic-static-black",
+      "light": {
+        "value": "#000000",
+        "atomic": "common.0"
+      },
+      "dark": {
+        "value": "#000000",
+        "atomic": "common.0"
+      }
+    },
+    "foreground.neutral.primary": {
+      "type": "color",
+      "usage": "텍스트·아이콘 등 전경 요소의 기본 색 — 정보 위계 1순위",
+      "cssVar": "--semantic-foreground-neutral-primary",
+      "light": {
+        "value": "#171719",
+        "atomic": "coolNeutral.10"
+      },
+      "dark": {
+        "value": "#F7F7F8",
+        "atomic": "coolNeutral.99"
+      }
+    },
+    "foreground.neutral.strong": {
+      "type": "color",
+      "usage": "텍스트·아이콘 등 전경 요소의 기본 색 — 가장 높은 대비가 필요할 때",
+      "cssVar": "--semantic-foreground-neutral-strong",
+      "light": {
+        "value": "#000000",
+        "atomic": "common.0"
+      },
+      "dark": {
+        "value": "#ffffff",
+        "atomic": "common.100"
+      }
+    },
+    "foreground.neutral.secondary": {
+      "type": "color",
+      "usage": "텍스트·아이콘 등 전경 요소의 기본 색 — 정보 위계 2순위",
+      "cssVar": "--semantic-foreground-neutral-secondary",
+      "light": {
+        "value": "#2E2F33E0",
+        "atomic": "coolNeutral.22",
+        "baseHex": "#2E2F33",
+        "opacityToken": "opacity.88",
+        "alpha": 0.88,
+        "alphaHex": "E0"
+      },
+      "dark": {
+        "value": "#C2C4C8E0",
+        "atomic": "coolNeutral.90",
+        "baseHex": "#C2C4C8",
+        "opacityToken": "opacity.88",
+        "alpha": 0.88,
+        "alphaHex": "E0"
+      }
+    },
+    "foreground.neutral.tertiary": {
+      "type": "color",
+      "usage": "텍스트·아이콘 등 전경 요소의 기본 색 — 정보 위계 3순위",
+      "cssVar": "--semantic-foreground-neutral-tertiary",
+      "light": {
+        "value": "#37383C9C",
+        "atomic": "coolNeutral.25",
+        "baseHex": "#37383C",
+        "opacityToken": "opacity.61",
+        "alpha": 0.61,
+        "alphaHex": "9C"
+      },
+      "dark": {
+        "value": "#AEB0B69C",
+        "atomic": "coolNeutral.80",
+        "baseHex": "#AEB0B6",
+        "opacityToken": "opacity.61",
+        "alpha": 0.61,
+        "alphaHex": "9C"
+      }
+    },
+    "foreground.neutral.quaternary": {
+      "type": "color",
+      "usage": "텍스트·아이콘 등 전경 요소의 기본 색 — 정보 위계 4순위",
+      "cssVar": "--semantic-foreground-neutral-quaternary",
+      "light": {
+        "value": "#37383C47",
+        "atomic": "coolNeutral.25",
+        "baseHex": "#37383C",
+        "opacityToken": "opacity.28",
+        "alpha": 0.28,
+        "alphaHex": "47"
+      },
+      "dark": {
+        "value": "#AEB0B647",
+        "atomic": "coolNeutral.80",
+        "baseHex": "#AEB0B6",
+        "opacityToken": "opacity.28",
+        "alpha": 0.28,
+        "alphaHex": "47"
+      }
+    },
+    "foreground.neutral.inverse": {
+      "type": "color",
+      "usage": "텍스트·아이콘 등 전경 요소의 기본 색 — 반전된 배경 위에서 사용",
+      "cssVar": "--semantic-foreground-neutral-inverse",
+      "light": {
+        "value": "#F7F7F8",
+        "atomic": "coolNeutral.99"
+      },
+      "dark": {
+        "value": "#171719",
+        "atomic": "coolNeutral.10"
+      }
+    },
+    "foreground.brand.primary": {
+      "type": "color",
+      "usage": "브랜드 컬러 텍스트·아이콘 등 전경 요소 — 기본",
+      "cssVar": "--semantic-foreground-brand-primary",
+      "light": {
+        "value": "#0066FF",
+        "atomic": "blue.50"
+      },
+      "dark": {
+        "value": "#3385FF",
+        "atomic": "blue.60"
+      }
+    },
+    "foreground.brand.inverse": {
+      "type": "color",
+      "usage": "브랜드 컬러 텍스트·아이콘 등 전경 요소 — 반전된 배경·표면 위에서 사용",
+      "cssVar": "--semantic-foreground-brand-inverse",
+      "light": {
+        "value": "#3385FF",
+        "atomic": "blue.60"
+      },
+      "dark": {
+        "value": "#0066FF",
+        "atomic": "blue.50"
+      }
+    },
+    "foreground.positive.primary": {
+      "type": "color",
+      "usage": "긍정 상태를 나타내는 텍스트·아이콘 — 기본",
+      "cssVar": "--semantic-foreground-positive-primary",
+      "light": {
+        "value": "#00BF40",
+        "atomic": "green.50"
+      },
+      "dark": {
+        "value": "#1ED45A",
+        "atomic": "green.60"
+      }
+    },
+    "foreground.cautionary.primary": {
+      "type": "color",
+      "usage": "주의 상태를 나타내는 텍스트·아이콘 — 기본",
+      "cssVar": "--semantic-foreground-cautionary-primary",
+      "light": {
+        "value": "#FF9200",
+        "atomic": "orange.50"
+      },
+      "dark": {
+        "value": "#FFA938",
+        "atomic": "orange.60"
+      }
+    },
+    "foreground.negative.primary": {
+      "type": "color",
+      "usage": "부정 상태·오류를 나타내는 텍스트·아이콘 — 기본",
+      "cssVar": "--semantic-foreground-negative-primary",
+      "light": {
+        "value": "#FF4242",
+        "atomic": "red.50"
+      },
+      "dark": {
+        "value": "#FF6363",
+        "atomic": "red.60"
+      }
+    },
+    "foreground.negative.strong": {
+      "type": "color",
+      "usage": "부정 상태·오류를 나타내는 텍스트·아이콘 — 더 강한 대비·강조가 필요할 때",
+      "cssVar": "--semantic-foreground-negative-strong",
+      "light": {
+        "value": "#E52222",
+        "atomic": "red.40"
+      },
+      "dark": {
+        "value": "#FF6363",
+        "atomic": "red.60"
+      }
+    },
+    "foreground.disable.primary": {
+      "type": "color",
+      "usage": "상호작용 불가(비활성) 상태의 텍스트·아이콘 — 기본",
+      "cssVar": "--semantic-foreground-disable-primary",
+      "light": {
+        "value": "#37383C29",
+        "atomic": "coolNeutral.25",
+        "baseHex": "#37383C",
+        "opacityToken": "opacity.16",
+        "alpha": 0.16,
+        "alphaHex": "29"
+      },
+      "dark": {
+        "value": "#989BA229",
+        "atomic": "coolNeutral.70",
+        "baseHex": "#989BA2",
+        "opacityToken": "opacity.16",
+        "alpha": 0.16,
+        "alphaHex": "29"
+      }
+    },
+    "foreground.inactive.primary": {
+      "type": "color",
+      "usage": "선택·활성화되지 않은 상호작용 요소의 텍스트·아이콘 — 기본",
+      "cssVar": "--semantic-foreground-inactive-primary",
+      "light": {
+        "value": "#989BA2",
+        "atomic": "coolNeutral.70"
+      },
+      "dark": {
+        "value": "#5A5C63",
+        "atomic": "coolNeutral.40"
+      }
+    },
+    "foreground.accent.lime": {
+      "type": "color",
+      "usage": "시각적 대비를 위한 앞쪽 요소(텍스트·아이콘) 강조색 — lime 계열",
+      "cssVar": "--semantic-foreground-accent-lime",
+      "light": {
+        "value": "#429E00",
+        "atomic": "lime.37"
+      },
+      "dark": {
+        "value": "#58CF04",
+        "atomic": "lime.50"
+      }
+    },
+    "foreground.accent.cyan": {
+      "type": "color",
+      "usage": "시각적 대비를 위한 앞쪽 요소(텍스트·아이콘) 강조색 — cyan 계열",
+      "cssVar": "--semantic-foreground-accent-cyan",
+      "light": {
+        "value": "#0098B2",
+        "atomic": "cyan.40"
+      },
+      "dark": {
+        "value": "#00BDDE",
+        "atomic": "cyan.50"
+      }
+    },
+    "foreground.accent.lightBlue": {
+      "type": "color",
+      "usage": "시각적 대비를 위한 앞쪽 요소(텍스트·아이콘) 강조색 — lightBlue 계열",
+      "cssVar": "--semantic-foreground-accent-lightBlue",
+      "light": {
+        "value": "#008DCF",
+        "atomic": "lightBlue.40"
+      },
+      "dark": {
+        "value": "#00AEFF",
+        "atomic": "lightBlue.50"
+      }
+    },
+    "foreground.accent.violet": {
+      "type": "color",
+      "usage": "시각적 대비를 위한 앞쪽 요소(텍스트·아이콘) 강조색 — violet 계열",
+      "cssVar": "--semantic-foreground-accent-violet",
+      "light": {
+        "value": "#5B37ED",
+        "atomic": "violet.45"
+      },
+      "dark": {
+        "value": "#9E86FC",
+        "atomic": "violet.70"
+      }
+    },
+    "foreground.accent.purple": {
+      "type": "color",
+      "usage": "시각적 대비를 위한 앞쪽 요소(텍스트·아이콘) 강조색 — purple 계열",
+      "cssVar": "--semantic-foreground-accent-purple",
+      "light": {
+        "value": "#AD36E3",
+        "atomic": "purple.40"
+      },
+      "dark": {
+        "value": "#D478FF",
+        "atomic": "purple.60"
+      }
+    },
+    "foreground.accent.pink": {
+      "type": "color",
+      "usage": "시각적 대비를 위한 앞쪽 요소(텍스트·아이콘) 강조색 — pink 계열",
+      "cssVar": "--semantic-foreground-accent-pink",
+      "light": {
+        "value": "#E846CD",
+        "atomic": "pink.46"
+      },
+      "dark": {
+        "value": "#FA73E3",
+        "atomic": "pink.60"
+      }
+    },
+    "background.neutral.primary": {
+      "type": "color",
+      "usage": "일반 화면 배경 — 기본 화면 배경",
+      "cssVar": "--semantic-background-neutral-primary",
+      "light": {
+        "value": "#ffffff",
+        "atomic": "common.100"
+      },
+      "dark": {
+        "value": "#1B1C1E",
+        "atomic": "coolNeutral.15"
+      }
+    },
+    "background.neutral.secondary": {
+      "type": "color",
+      "usage": "일반 화면 배경 — 카드 UI 등 요소와 배경을 분명히 구분해야 할 때",
+      "cssVar": "--semantic-background-neutral-secondary",
+      "light": {
+        "value": "#F7F7F8",
+        "atomic": "coolNeutral.99"
+      },
+      "dark": {
+        "value": "#0F0F10",
+        "atomic": "coolNeutral.5"
+      }
+    },
+    "surface.neutral.primary": {
+      "type": "color",
+      "usage": "패널 등 요소의 표면 — 기본",
+      "cssVar": "--semantic-surface-neutral-primary",
+      "light": {
+        "value": "#ffffff",
+        "atomic": "common.100"
+      },
+      "dark": {
+        "value": "#1B1C1E",
+        "atomic": "coolNeutral.15"
+      }
+    },
+    "surface.neutral.secondary": {
+      "type": "color",
+      "usage": "패널 등 요소의 표면 — 투명도로 배경과의 구분 정도를 조절",
+      "cssVar": "--semantic-surface-neutral-secondary",
+      "light": {
+        "value": "#70737C14",
+        "atomic": "coolNeutral.50",
+        "baseHex": "#70737C",
+        "opacityToken": "opacity.8",
+        "alpha": 0.08,
+        "alphaHex": "14"
+      },
+      "dark": {
+        "value": "#70737C38",
+        "atomic": "coolNeutral.50",
+        "baseHex": "#70737C",
+        "opacityToken": "opacity.22",
+        "alpha": 0.22,
+        "alphaHex": "38"
+      }
+    },
+    "surface.neutral.tertiary": {
+      "type": "color",
+      "usage": "패널 등 요소의 표면 — 투명도로 배경과의 구분 정도를 조절",
+      "cssVar": "--semantic-surface-neutral-tertiary",
+      "light": {
+        "value": "#70737C0D",
+        "atomic": "coolNeutral.50",
+        "baseHex": "#70737C",
+        "opacityToken": "opacity.5",
+        "alpha": 0.05,
+        "alphaHex": "0D"
+      },
+      "dark": {
+        "value": "#70737C1F",
+        "atomic": "coolNeutral.50",
+        "baseHex": "#70737C",
+        "opacityToken": "opacity.12",
+        "alpha": 0.12,
+        "alphaHex": "1F"
+      }
+    },
+    "surface.neutral.strong": {
+      "type": "color",
+      "usage": "패널 등 요소의 표면 — 투명도로 배경과의 구분 정도를 조절",
+      "cssVar": "--semantic-surface-neutral-strong",
+      "light": {
+        "value": "#70737C29",
+        "atomic": "coolNeutral.50",
+        "baseHex": "#70737C",
+        "opacityToken": "opacity.16",
+        "alpha": 0.16,
+        "alphaHex": "29"
+      },
+      "dark": {
+        "value": "#70737C47",
+        "atomic": "coolNeutral.50",
+        "baseHex": "#70737C",
+        "opacityToken": "opacity.28",
+        "alpha": 0.28,
+        "alphaHex": "47"
+      }
+    },
+    "surface.neutral.inverse": {
+      "type": "color",
+      "usage": "패널 등 요소의 표면 — 반전된 배경·표면 위에서 사용",
+      "cssVar": "--semantic-surface-neutral-inverse",
+      "light": {
+        "value": "#1B1C1E",
+        "atomic": "coolNeutral.15"
+      },
+      "dark": {
+        "value": "#ffffff",
+        "atomic": "common.100"
+      }
+    },
+    "surface.elevated.primary": {
+      "type": "color",
+      "usage": "모달 등 층위가 있는 화면의 표면 (다크 모드에서 background.neutral 과 색이 다름) — 기본",
+      "cssVar": "--semantic-surface-elevated-primary",
+      "light": {
+        "value": "#ffffff",
+        "atomic": "common.100"
+      },
+      "dark": {
+        "value": "#212225",
+        "atomic": "coolNeutral.17"
+      }
+    },
+    "surface.elevated.secondary": {
+      "type": "color",
+      "usage": "모달 등 층위가 있는 화면의 표면 (다크 모드에서 background.neutral 과 색이 다름) — 보조",
+      "cssVar": "--semantic-surface-elevated-secondary",
+      "light": {
+        "value": "#F7F7F8",
+        "atomic": "coolNeutral.99"
+      },
+      "dark": {
+        "value": "#141415",
+        "atomic": "coolNeutral.7"
+      }
+    },
+    "surface.brand.primary": {
+      "type": "color",
+      "usage": "화면에서 가장 중요한 요소의 브랜드 표면 — Primary·Strong·Heavy 중 상황에 맞게 선택",
+      "cssVar": "--semantic-surface-brand-primary",
+      "light": {
+        "value": "#0066FF",
+        "atomic": "blue.50"
+      },
+      "dark": {
+        "value": "#3385FF",
+        "atomic": "blue.60"
+      }
+    },
+    "surface.brand.strong": {
+      "type": "color",
+      "usage": "화면에서 가장 중요한 요소의 브랜드 표면 — Primary·Strong·Heavy 중 상황에 맞게 선택",
+      "cssVar": "--semantic-surface-brand-strong",
+      "light": {
+        "value": "#005EEB",
+        "atomic": "blue.45"
+      },
+      "dark": {
+        "value": "#1A75FF",
+        "atomic": "blue.55"
+      }
+    },
+    "surface.brand.heavy": {
+      "type": "color",
+      "usage": "화면에서 가장 중요한 요소의 브랜드 표면 — Primary·Strong·Heavy 중 상황에 맞게 선택",
+      "cssVar": "--semantic-surface-brand-heavy",
+      "light": {
+        "value": "#0054D1",
+        "atomic": "blue.40"
+      },
+      "dark": {
+        "value": "#0066FF",
+        "atomic": "blue.50"
+      }
+    },
+    "surface.brand.subtle": {
+      "type": "color",
+      "usage": "화면에서 가장 중요한 요소의 브랜드 표면 — 옅은 브랜드 배경이 필요할 때",
+      "cssVar": "--semantic-surface-brand-subtle",
+      "light": {
+        "value": "#0066FF0D",
+        "atomic": "blue.50",
+        "baseHex": "#0066FF",
+        "opacityToken": "opacity.5",
+        "alpha": 0.05,
+        "alphaHex": "0D"
+      },
+      "dark": {
+        "value": "#3385FF0D",
+        "atomic": "blue.60",
+        "baseHex": "#3385FF",
+        "opacityToken": "opacity.5",
+        "alpha": 0.05,
+        "alphaHex": "0D"
+      }
+    },
+    "surface.positive.primary": {
+      "type": "color",
+      "usage": "긍정 상태를 나타내는 배경 — 기본",
+      "cssVar": "--semantic-surface-positive-primary",
+      "light": {
+        "value": "#00BF4014",
+        "atomic": "green.50",
+        "baseHex": "#00BF40",
+        "opacityToken": "opacity.8",
+        "alpha": 0.08,
+        "alphaHex": "14"
+      },
+      "dark": {
+        "value": "#1ED45A14",
+        "atomic": "green.60",
+        "baseHex": "#1ED45A",
+        "opacityToken": "opacity.8",
+        "alpha": 0.08,
+        "alphaHex": "14"
+      }
+    },
+    "surface.cautionary.primary": {
+      "type": "color",
+      "usage": "주의 상태를 나타내는 배경 — 기본",
+      "cssVar": "--semantic-surface-cautionary-primary",
+      "light": {
+        "value": "#FF920014",
+        "atomic": "orange.50",
+        "baseHex": "#FF9200",
+        "opacityToken": "opacity.8",
+        "alpha": 0.08,
+        "alphaHex": "14"
+      },
+      "dark": {
+        "value": "#FFA93814",
+        "atomic": "orange.60",
+        "baseHex": "#FFA938",
+        "opacityToken": "opacity.8",
+        "alpha": 0.08,
+        "alphaHex": "14"
+      }
+    },
+    "surface.negative.primary": {
+      "type": "color",
+      "usage": "부정 상태·오류를 나타내는 배경 — 기본",
+      "cssVar": "--semantic-surface-negative-primary",
+      "light": {
+        "value": "#FF424214",
+        "atomic": "red.50",
+        "baseHex": "#FF4242",
+        "opacityToken": "opacity.8",
+        "alpha": 0.08,
+        "alphaHex": "14"
+      },
+      "dark": {
+        "value": "#FF636314",
+        "atomic": "red.60",
+        "baseHex": "#FF6363",
+        "opacityToken": "opacity.8",
+        "alpha": 0.08,
+        "alphaHex": "14"
+      }
+    },
+    "surface.negative.strong": {
+      "type": "color",
+      "usage": "부정 상태·오류를 나타내는 배경 — 더 강한 대비·강조가 필요할 때",
+      "cssVar": "--semantic-surface-negative-strong",
+      "light": {
+        "value": "#FF42421F",
+        "atomic": "red.50",
+        "baseHex": "#FF4242",
+        "opacityToken": "opacity.12",
+        "alpha": 0.12,
+        "alphaHex": "1F"
+      },
+      "dark": {
+        "value": "#FF636338",
+        "atomic": "red.60",
+        "baseHex": "#FF6363",
+        "opacityToken": "opacity.22",
+        "alpha": 0.22,
+        "alphaHex": "38"
+      }
+    },
+    "surface.disable.primary": {
+      "type": "color",
+      "usage": "상호작용 불가(비활성) 상태의 표면 — 기본",
+      "cssVar": "--semantic-surface-disable-primary",
+      "light": {
+        "value": "#F4F4F5",
+        "atomic": "coolNeutral.98"
+      },
+      "dark": {
+        "value": "#2E2F33",
+        "atomic": "coolNeutral.22"
+      }
+    },
+    "surface.accent.lime": {
+      "type": "color",
+      "usage": "시각적 대비를 위한 뒤쪽 요소(배경) 강조색 — lime 계열",
+      "cssVar": "--semantic-surface-accent-lime",
+      "light": {
+        "value": "#58CF0414",
+        "atomic": "lime.50",
+        "baseHex": "#58CF04",
+        "opacityToken": "opacity.8",
+        "alpha": 0.08,
+        "alphaHex": "14"
+      },
+      "dark": {
+        "value": "#6BE01614",
+        "atomic": "lime.60",
+        "baseHex": "#6BE016",
+        "opacityToken": "opacity.8",
+        "alpha": 0.08,
+        "alphaHex": "14"
+      }
+    },
+    "surface.accent.limeOpaque": {
+      "type": "color",
+      "usage": "시각적 대비를 위한 뒤쪽 요소(배경) 강조색 — lime 의 투명도 없는 버전. 요소가 겹칠 때 사용",
+      "cssVar": "--semantic-surface-accent-limeOpaque",
+      "light": {
+        "value": "#58CF04",
+        "atomic": "lime.50"
+      },
+      "dark": {
+        "value": "#6BE016",
+        "atomic": "lime.60"
+      }
+    },
+    "surface.accent.cyan": {
+      "type": "color",
+      "usage": "시각적 대비를 위한 뒤쪽 요소(배경) 강조색 — cyan 계열",
+      "cssVar": "--semantic-surface-accent-cyan",
+      "light": {
+        "value": "#00BDDE14",
+        "atomic": "cyan.50",
+        "baseHex": "#00BDDE",
+        "opacityToken": "opacity.8",
+        "alpha": 0.08,
+        "alphaHex": "14"
+      },
+      "dark": {
+        "value": "#28D0ED14",
+        "atomic": "cyan.60",
+        "baseHex": "#28D0ED",
+        "opacityToken": "opacity.8",
+        "alpha": 0.08,
+        "alphaHex": "14"
+      }
+    },
+    "surface.accent.cyanOpaque": {
+      "type": "color",
+      "usage": "시각적 대비를 위한 뒤쪽 요소(배경) 강조색 — cyan 의 투명도 없는 버전. 요소가 겹칠 때 사용",
+      "cssVar": "--semantic-surface-accent-cyanOpaque",
+      "light": {
+        "value": "#00BDDE",
+        "atomic": "cyan.50"
+      },
+      "dark": {
+        "value": "#28D0ED",
+        "atomic": "cyan.60"
+      }
+    },
+    "surface.accent.lightBlue": {
+      "type": "color",
+      "usage": "시각적 대비를 위한 뒤쪽 요소(배경) 강조색 — lightBlue 계열",
+      "cssVar": "--semantic-surface-accent-lightBlue",
+      "light": {
+        "value": "#00AEFF14",
+        "atomic": "lightBlue.50",
+        "baseHex": "#00AEFF",
+        "opacityToken": "opacity.8",
+        "alpha": 0.08,
+        "alphaHex": "14"
+      },
+      "dark": {
+        "value": "#3DC2FF14",
+        "atomic": "lightBlue.60",
+        "baseHex": "#3DC2FF",
+        "opacityToken": "opacity.8",
+        "alpha": 0.08,
+        "alphaHex": "14"
+      }
+    },
+    "surface.accent.lightBlueOpaque": {
+      "type": "color",
+      "usage": "시각적 대비를 위한 뒤쪽 요소(배경) 강조색 — lightBlue 의 투명도 없는 버전. 요소가 겹칠 때 사용",
+      "cssVar": "--semantic-surface-accent-lightBlueOpaque",
+      "light": {
+        "value": "#00AEFF",
+        "atomic": "lightBlue.50"
+      },
+      "dark": {
+        "value": "#3DC2FF",
+        "atomic": "lightBlue.60"
+      }
+    },
+    "surface.accent.violet": {
+      "type": "color",
+      "usage": "시각적 대비를 위한 뒤쪽 요소(배경) 강조색 — violet 계열",
+      "cssVar": "--semantic-surface-accent-violet",
+      "light": {
+        "value": "#6541F214",
+        "atomic": "violet.50",
+        "baseHex": "#6541F2",
+        "opacityToken": "opacity.8",
+        "alpha": 0.08,
+        "alphaHex": "14"
+      },
+      "dark": {
+        "value": "#7D5EF714",
+        "atomic": "violet.60",
+        "baseHex": "#7D5EF7",
+        "opacityToken": "opacity.8",
+        "alpha": 0.08,
+        "alphaHex": "14"
+      }
+    },
+    "surface.accent.violetOpaque": {
+      "type": "color",
+      "usage": "시각적 대비를 위한 뒤쪽 요소(배경) 강조색 — violet 의 투명도 없는 버전. 요소가 겹칠 때 사용",
+      "cssVar": "--semantic-surface-accent-violetOpaque",
+      "light": {
+        "value": "#6541F2",
+        "atomic": "violet.50"
+      },
+      "dark": {
+        "value": "#7D5EF7",
+        "atomic": "violet.60"
+      }
+    },
+    "surface.accent.purple": {
+      "type": "color",
+      "usage": "시각적 대비를 위한 뒤쪽 요소(배경) 강조색 — purple 계열",
+      "cssVar": "--semantic-surface-accent-purple",
+      "light": {
+        "value": "#CB59FF14",
+        "atomic": "purple.50",
+        "baseHex": "#CB59FF",
+        "opacityToken": "opacity.8",
+        "alpha": 0.08,
+        "alphaHex": "14"
+      },
+      "dark": {
+        "value": "#D478FF14",
+        "atomic": "purple.60",
+        "baseHex": "#D478FF",
+        "opacityToken": "opacity.8",
+        "alpha": 0.08,
+        "alphaHex": "14"
+      }
+    },
+    "surface.accent.purpleOpaque": {
+      "type": "color",
+      "usage": "시각적 대비를 위한 뒤쪽 요소(배경) 강조색 — purple 의 투명도 없는 버전. 요소가 겹칠 때 사용",
+      "cssVar": "--semantic-surface-accent-purpleOpaque",
+      "light": {
+        "value": "#CB59FF",
+        "atomic": "purple.50"
+      },
+      "dark": {
+        "value": "#D478FF",
+        "atomic": "purple.60"
+      }
+    },
+    "surface.accent.pink": {
+      "type": "color",
+      "usage": "시각적 대비를 위한 뒤쪽 요소(배경) 강조색 — pink 계열",
+      "cssVar": "--semantic-surface-accent-pink",
+      "light": {
+        "value": "#F553DA14",
+        "atomic": "pink.50",
+        "baseHex": "#F553DA",
+        "opacityToken": "opacity.8",
+        "alpha": 0.08,
+        "alphaHex": "14"
+      },
+      "dark": {
+        "value": "#FA73E314",
+        "atomic": "pink.60",
+        "baseHex": "#FA73E3",
+        "opacityToken": "opacity.8",
+        "alpha": 0.08,
+        "alphaHex": "14"
+      }
+    },
+    "surface.accent.pinkOpaque": {
+      "type": "color",
+      "usage": "시각적 대비를 위한 뒤쪽 요소(배경) 강조색 — pink 의 투명도 없는 버전. 요소가 겹칠 때 사용",
+      "cssVar": "--semantic-surface-accent-pinkOpaque",
+      "light": {
+        "value": "#F553DA",
+        "atomic": "pink.50"
+      },
+      "dark": {
+        "value": "#FA73E3",
+        "atomic": "pink.60"
+      }
+    },
+    "line.neutral.primary": {
+      "type": "color",
+      "usage": "Divider·Border 등 요소 간 구분선 — 기본",
+      "cssVar": "--semantic-line-neutral-primary",
+      "light": {
+        "value": "#70737C38",
+        "atomic": "coolNeutral.50",
+        "baseHex": "#70737C",
+        "opacityToken": "opacity.22",
+        "alpha": 0.22,
+        "alphaHex": "38"
+      },
+      "dark": {
+        "value": "#70737C52",
+        "atomic": "coolNeutral.50",
+        "baseHex": "#70737C",
+        "opacityToken": null,
+        "opacityNote": "소스가 opacity 토큰 대신 숫자 0.32 를 직접 사용",
+        "alpha": 0.32,
+        "alphaHex": "52"
+      }
+    },
+    "line.neutral.primaryOpaque": {
+      "type": "color",
+      "usage": "Divider·Border 등 요소 간 구분선 — primary 의 투명도 없는 버전. 요소가 겹칠 때 사용",
+      "cssVar": "--semantic-line-neutral-primaryOpaque",
+      "light": {
+        "value": "#E1E2E4",
+        "atomic": "coolNeutral.96"
+      },
+      "dark": {
+        "value": "#37383C",
+        "atomic": "coolNeutral.25"
+      }
+    },
+    "line.neutral.secondary": {
+      "type": "color",
+      "usage": "Divider·Border 등 요소 간 구분선 — 보조",
+      "cssVar": "--semantic-line-neutral-secondary",
+      "light": {
+        "value": "#70737C29",
+        "atomic": "coolNeutral.50",
+        "baseHex": "#70737C",
+        "opacityToken": "opacity.16",
+        "alpha": 0.16,
+        "alphaHex": "29"
+      },
+      "dark": {
+        "value": "#70737C47",
+        "atomic": "coolNeutral.50",
+        "baseHex": "#70737C",
+        "opacityToken": "opacity.28",
+        "alpha": 0.28,
+        "alphaHex": "47"
+      }
+    },
+    "line.neutral.secondaryOpaque": {
+      "type": "color",
+      "usage": "Divider·Border 등 요소 간 구분선 — secondary 의 투명도 없는 버전. 요소가 겹칠 때 사용",
+      "cssVar": "--semantic-line-neutral-secondaryOpaque",
+      "light": {
+        "value": "#EAEBEC",
+        "atomic": "coolNeutral.97"
+      },
+      "dark": {
+        "value": "#333438",
+        "atomic": "coolNeutral.23"
+      }
+    },
+    "line.neutral.tertiary": {
+      "type": "color",
+      "usage": "Divider·Border 등 요소 간 구분선 — 3순위",
+      "cssVar": "--semantic-line-neutral-tertiary",
+      "light": {
+        "value": "#70737C14",
+        "atomic": "coolNeutral.50",
+        "baseHex": "#70737C",
+        "opacityToken": "opacity.8",
+        "alpha": 0.08,
+        "alphaHex": "14"
+      },
+      "dark": {
+        "value": "#70737C38",
+        "atomic": "coolNeutral.50",
+        "baseHex": "#70737C",
+        "opacityToken": "opacity.22",
+        "alpha": 0.22,
+        "alphaHex": "38"
+      }
+    },
+    "line.neutral.tertiaryOpaque": {
+      "type": "color",
+      "usage": "Divider·Border 등 요소 간 구분선 — tertiary 의 투명도 없는 버전. 요소가 겹칠 때 사용",
+      "cssVar": "--semantic-line-neutral-tertiaryOpaque",
+      "light": {
+        "value": "#F4F4F5",
+        "atomic": "coolNeutral.98"
+      },
+      "dark": {
+        "value": "#2E2F33",
+        "atomic": "coolNeutral.22"
+      }
+    },
+    "line.brand.primary": {
+      "type": "color",
+      "usage": "브랜드 컬러 Border — 기본",
+      "cssVar": "--semantic-line-brand-primary",
+      "light": {
+        "value": "#0066FF47",
+        "atomic": "blue.50",
+        "baseHex": "#0066FF",
+        "opacityToken": "opacity.28",
+        "alpha": 0.28,
+        "alphaHex": "47"
+      },
+      "dark": {
+        "value": "#3385FF47",
+        "atomic": "blue.60",
+        "baseHex": "#3385FF",
+        "opacityToken": "opacity.28",
+        "alpha": 0.28,
+        "alphaHex": "47"
+      }
+    },
+    "line.brand.strong": {
+      "type": "color",
+      "usage": "브랜드 컬러 Border — 더 강한 대비·강조가 필요할 때",
+      "cssVar": "--semantic-line-brand-strong",
+      "light": {
+        "value": "#0066FF6E",
+        "atomic": "blue.50",
+        "baseHex": "#0066FF",
+        "opacityToken": "opacity.43",
+        "alpha": 0.43,
+        "alphaHex": "6E"
+      },
+      "dark": {
+        "value": "#3385FF6E",
+        "atomic": "blue.60",
+        "baseHex": "#3385FF",
+        "opacityToken": "opacity.43",
+        "alpha": 0.43,
+        "alphaHex": "6E"
+      }
+    },
+    "line.brand.focus": {
+      "type": "color",
+      "usage": "브랜드 컬러 Border — 상호작용 요소의 포커스 상태",
+      "cssVar": "--semantic-line-brand-focus",
+      "light": {
+        "value": "#0066FF1F",
+        "atomic": "blue.50",
+        "baseHex": "#0066FF",
+        "opacityToken": "opacity.12",
+        "alpha": 0.12,
+        "alphaHex": "1F"
+      },
+      "dark": {
+        "value": "#3385FF1F",
+        "atomic": "blue.60",
+        "baseHex": "#3385FF",
+        "opacityToken": "opacity.12",
+        "alpha": 0.12,
+        "alphaHex": "1F"
+      }
+    },
+    "line.cautionary.primary": {
+      "type": "color",
+      "usage": "주의 상태를 나타내는 Border — 기본",
+      "cssVar": "--semantic-line-cautionary-primary",
+      "light": {
+        "value": "#FF92006E",
+        "atomic": "orange.50",
+        "baseHex": "#FF9200",
+        "opacityToken": "opacity.43",
+        "alpha": 0.43,
+        "alphaHex": "6E"
+      },
+      "dark": {
+        "value": "#FFA9386E",
+        "atomic": "orange.60",
+        "baseHex": "#FFA938",
+        "opacityToken": "opacity.43",
+        "alpha": 0.43,
+        "alphaHex": "6E"
+      }
+    },
+    "line.positive.primary": {
+      "type": "color",
+      "usage": "긍정 상태를 나타내는 Border — 기본",
+      "cssVar": "--semantic-line-positive-primary",
+      "light": {
+        "value": "#00BF406E",
+        "atomic": "green.50",
+        "baseHex": "#00BF40",
+        "opacityToken": "opacity.43",
+        "alpha": 0.43,
+        "alphaHex": "6E"
+      },
+      "dark": {
+        "value": "#1ED45A6E",
+        "atomic": "green.60",
+        "baseHex": "#1ED45A",
+        "opacityToken": "opacity.43",
+        "alpha": 0.43,
+        "alphaHex": "6E"
+      }
+    },
+    "line.negative.primary": {
+      "type": "color",
+      "usage": "부정 상태·오류를 나타내는 Border — 기본",
+      "cssVar": "--semantic-line-negative-primary",
+      "light": {
+        "value": "#FF42426E",
+        "atomic": "red.50",
+        "baseHex": "#FF4242",
+        "opacityToken": "opacity.43",
+        "alpha": 0.43,
+        "alphaHex": "6E"
+      },
+      "dark": {
+        "value": "#FF63636E",
+        "atomic": "red.60",
+        "baseHex": "#FF6363",
+        "opacityToken": "opacity.43",
+        "alpha": 0.43,
+        "alphaHex": "6E"
+      }
+    },
+    "line.negative.strong": {
+      "type": "color",
+      "usage": "부정 상태·오류를 나타내는 Border — 더 강한 대비·강조가 필요할 때",
+      "cssVar": "--semantic-line-negative-strong",
+      "light": {
+        "value": "#FF424285",
+        "atomic": "red.50",
+        "baseHex": "#FF4242",
+        "opacityToken": "opacity.52",
+        "alpha": 0.52,
+        "alphaHex": "85"
+      },
+      "dark": {
+        "value": "#FF636385",
+        "atomic": "red.60",
+        "baseHex": "#FF6363",
+        "opacityToken": "opacity.52",
+        "alpha": 0.52,
+        "alphaHex": "85"
+      }
+    },
+    "line.negative.focus": {
+      "type": "color",
+      "usage": "부정 상태·오류를 나타내는 Border — 오류 상태의 포커스 표시",
+      "cssVar": "--semantic-line-negative-focus",
+      "light": {
+        "value": "#FF42421F",
+        "atomic": "red.50",
+        "baseHex": "#FF4242",
+        "opacityToken": "opacity.12",
+        "alpha": 0.12,
+        "alphaHex": "1F"
+      },
+      "dark": {
+        "value": "#FF63631F",
+        "atomic": "red.60",
+        "baseHex": "#FF6363",
+        "opacityToken": "opacity.12",
+        "alpha": 0.12,
+        "alphaHex": "1F"
+      }
+    },
+    "line.accent.lime": {
+      "type": "color",
+      "usage": "시각적 대비를 위한 강조 Border — lime 계열",
+      "cssVar": "--semantic-line-accent-lime",
+      "light": {
+        "value": "#429E006E",
+        "atomic": "lime.37",
+        "baseHex": "#429E00",
+        "opacityToken": "opacity.43",
+        "alpha": 0.43,
+        "alphaHex": "6E"
+      },
+      "dark": {
+        "value": "#58CF046E",
+        "atomic": "lime.50",
+        "baseHex": "#58CF04",
+        "opacityToken": "opacity.43",
+        "alpha": 0.43,
+        "alphaHex": "6E"
+      }
+    },
+    "line.accent.cyan": {
+      "type": "color",
+      "usage": "시각적 대비를 위한 강조 Border — cyan 계열",
+      "cssVar": "--semantic-line-accent-cyan",
+      "light": {
+        "value": "#0098B26E",
+        "atomic": "cyan.40",
+        "baseHex": "#0098B2",
+        "opacityToken": "opacity.43",
+        "alpha": 0.43,
+        "alphaHex": "6E"
+      },
+      "dark": {
+        "value": "#00BDDE6E",
+        "atomic": "cyan.50",
+        "baseHex": "#00BDDE",
+        "opacityToken": "opacity.43",
+        "alpha": 0.43,
+        "alphaHex": "6E"
+      }
+    },
+    "line.accent.lightBlue": {
+      "type": "color",
+      "usage": "시각적 대비를 위한 강조 Border — lightBlue 계열",
+      "cssVar": "--semantic-line-accent-lightBlue",
+      "light": {
+        "value": "#008DCF6E",
+        "atomic": "lightBlue.40",
+        "baseHex": "#008DCF",
+        "opacityToken": "opacity.43",
+        "alpha": 0.43,
+        "alphaHex": "6E"
+      },
+      "dark": {
+        "value": "#00AEFF6E",
+        "atomic": "lightBlue.50",
+        "baseHex": "#00AEFF",
+        "opacityToken": "opacity.43",
+        "alpha": 0.43,
+        "alphaHex": "6E"
+      }
+    },
+    "line.accent.violet": {
+      "type": "color",
+      "usage": "시각적 대비를 위한 강조 Border — violet 계열",
+      "cssVar": "--semantic-line-accent-violet",
+      "light": {
+        "value": "#5B37ED6E",
+        "atomic": "violet.45",
+        "baseHex": "#5B37ED",
+        "opacityToken": "opacity.43",
+        "alpha": 0.43,
+        "alphaHex": "6E"
+      },
+      "dark": {
+        "value": "#9E86FC6E",
+        "atomic": "violet.70",
+        "baseHex": "#9E86FC",
+        "opacityToken": "opacity.43",
+        "alpha": 0.43,
+        "alphaHex": "6E"
+      }
+    },
+    "line.accent.purple": {
+      "type": "color",
+      "usage": "시각적 대비를 위한 강조 Border — purple 계열",
+      "cssVar": "--semantic-line-accent-purple",
+      "light": {
+        "value": "#AD36E36E",
+        "atomic": "purple.40",
+        "baseHex": "#AD36E3",
+        "opacityToken": "opacity.43",
+        "alpha": 0.43,
+        "alphaHex": "6E"
+      },
+      "dark": {
+        "value": "#D478FF6E",
+        "atomic": "purple.60",
+        "baseHex": "#D478FF",
+        "opacityToken": "opacity.43",
+        "alpha": 0.43,
+        "alphaHex": "6E"
+      }
+    },
+    "line.accent.pink": {
+      "type": "color",
+      "usage": "시각적 대비를 위한 강조 Border — pink 계열",
+      "cssVar": "--semantic-line-accent-pink",
+      "light": {
+        "value": "#E846CD6E",
+        "atomic": "pink.46",
+        "baseHex": "#E846CD",
+        "opacityToken": "opacity.43",
+        "alpha": 0.43,
+        "alphaHex": "6E"
+      },
+      "dark": {
+        "value": "#FA73E36E",
+        "atomic": "pink.60",
+        "baseHex": "#FA73E3",
+        "opacityToken": "opacity.43",
+        "alpha": 0.43,
+        "alphaHex": "6E"
+      }
+    },
+    "effect.dimmer.primary": {
+      "type": "color",
+      "usage": "모달 등 층위가 생길 때 뒤 배경을 어둡게 덮는 색 — 기본",
+      "cssVar": "--semantic-effect-dimmer-primary",
+      "light": {
+        "value": "#17171985",
+        "atomic": "coolNeutral.10",
+        "baseHex": "#171719",
+        "opacityToken": "opacity.52",
+        "alpha": 0.52,
+        "alphaHex": "85"
+      },
+      "dark": {
+        "value": "#171719BD",
+        "atomic": "coolNeutral.10",
+        "baseHex": "#171719",
+        "opacityToken": "opacity.74",
+        "alpha": 0.74,
+        "alphaHex": "BD"
+      }
+    },
+    "effect.transparent.primary": {
+      "type": "color",
+      "usage": "Chrome 효과에 쓰는 반투명 배경 — 기본",
+      "cssVar": "--semantic-effect-transparent-primary",
+      "light": {
+        "value": "#ffffff14",
+        "atomic": "common.100",
+        "baseHex": "#ffffff",
+        "opacityToken": "opacity.8",
+        "alpha": 0.08,
+        "alphaHex": "14"
+      },
+      "dark": {
+        "value": "#2122259C",
+        "atomic": "coolNeutral.17",
+        "baseHex": "#212225",
+        "opacityToken": "opacity.61",
+        "alpha": 0.61,
+        "alphaHex": "9C"
+      }
+    },
+    "effect.transparent.secondary": {
+      "type": "color",
+      "usage": "Chrome 효과에 쓰는 반투명 배경 — Android 에서만 사용",
+      "cssVar": "--semantic-effect-transparent-secondary",
+      "light": {
+        "value": "#ffffff47",
+        "atomic": "common.100",
+        "baseHex": "#ffffff",
+        "opacityToken": "opacity.28",
+        "alpha": 0.28,
+        "alphaHex": "47"
+      },
+      "dark": {
+        "value": "#2122259C",
+        "atomic": "coolNeutral.17",
+        "baseHex": "#212225",
+        "opacityToken": "opacity.61",
+        "alpha": 0.61,
+        "alphaHex": "9C"
+      }
+    },
+    "elevation.shadow.normal.xsmall": {
+      "type": "shadow",
+      "usage": "Normal 그림자: 빛의 위치에 따라 아래쪽으로 그림자가 생기는 일반적인 경우 — 레벨 1 — 평면에 가깝지만 미세한 구분이 필요한 경우",
+      "cssProperty": "box-shadow",
+      "cssVar": "--semantic-elevation-shadow-normal-xsmall",
+      "light": {
+        "value": "0px 1px 2px -1px #1717171A",
+        "layers": [
+          {
+            "offsetX": "0px",
+            "offsetY": "1px",
+            "blur": "2px",
+            "spread": "-1px",
+            "color": "#1717171A",
+            "atomic": "neutral.10",
+            "baseHex": "#171717",
+            "opacityToken": null,
+            "opacityNote": "소스가 opacity 토큰 대신 숫자 0.1 를 직접 사용",
+            "alpha": 0.1,
+            "alphaHex": "1A"
+          }
+        ]
+      },
+      "dark": {
+        "value": "0px 1px 2px -1px #1717171A",
+        "layers": [
+          {
+            "offsetX": "0px",
+            "offsetY": "1px",
+            "blur": "2px",
+            "spread": "-1px",
+            "color": "#1717171A",
+            "atomic": "neutral.10",
+            "baseHex": "#171717",
+            "opacityToken": null,
+            "opacityNote": "소스가 opacity 토큰 대신 숫자 0.1 를 직접 사용",
+            "alpha": 0.1,
+            "alphaHex": "1A"
+          }
+        ]
+      }
+    },
+    "elevation.shadow.normal.small": {
+      "type": "shadow",
+      "usage": "Normal 그림자: 빛의 위치에 따라 아래쪽으로 그림자가 생기는 일반적인 경우 — 레벨 2 — 페이지 위에 떠 있는 경우",
+      "cssProperty": "box-shadow",
+      "cssVar": "--semantic-elevation-shadow-normal-small",
+      "light": {
+        "value": "0px 2px 4px -2px #1717170F, 0px 4px 6px -1px #1717170F",
+        "layers": [
+          {
+            "offsetX": "0px",
+            "offsetY": "2px",
+            "blur": "4px",
+            "spread": "-2px",
+            "color": "#1717170F",
+            "atomic": "neutral.10",
+            "baseHex": "#171717",
+            "opacityToken": null,
+            "opacityNote": "소스가 opacity 토큰 대신 숫자 0.06 를 직접 사용",
+            "alpha": 0.06,
+            "alphaHex": "0F"
+          },
+          {
+            "offsetX": "0px",
+            "offsetY": "4px",
+            "blur": "6px",
+            "spread": "-1px",
+            "color": "#1717170F",
+            "atomic": "neutral.10",
+            "baseHex": "#171717",
+            "opacityToken": null,
+            "opacityNote": "소스가 opacity 토큰 대신 숫자 0.06 를 직접 사용",
+            "alpha": 0.06,
+            "alphaHex": "0F"
+          }
+        ]
+      },
+      "dark": {
+        "value": "0px 2px 4px -2px #1717170F, 0px 4px 6px -1px #1717170F",
+        "layers": [
+          {
+            "offsetX": "0px",
+            "offsetY": "2px",
+            "blur": "4px",
+            "spread": "-2px",
+            "color": "#1717170F",
+            "atomic": "neutral.10",
+            "baseHex": "#171717",
+            "opacityToken": null,
+            "opacityNote": "소스가 opacity 토큰 대신 숫자 0.06 를 직접 사용",
+            "alpha": 0.06,
+            "alphaHex": "0F"
+          },
+          {
+            "offsetX": "0px",
+            "offsetY": "4px",
+            "blur": "6px",
+            "spread": "-1px",
+            "color": "#1717170F",
+            "atomic": "neutral.10",
+            "baseHex": "#171717",
+            "opacityToken": null,
+            "opacityNote": "소스가 opacity 토큰 대신 숫자 0.06 를 직접 사용",
+            "alpha": 0.06,
+            "alphaHex": "0F"
+          }
+        ]
+      }
+    },
+    "elevation.shadow.normal.medium": {
+      "type": "shadow",
+      "usage": "Normal 그림자: 빛의 위치에 따라 아래쪽으로 그림자가 생기는 일반적인 경우 — 레벨 3 — 상호작용 상태에서 강조가 필요한 경우",
+      "cssProperty": "box-shadow",
+      "cssVar": "--semantic-elevation-shadow-normal-medium",
+      "light": {
+        "value": "0px 4px 6px -2px #17171712, 0px 10px 15px -3px #17171712",
+        "layers": [
+          {
+            "offsetX": "0px",
+            "offsetY": "4px",
+            "blur": "6px",
+            "spread": "-2px",
+            "color": "#17171712",
+            "atomic": "neutral.10",
+            "baseHex": "#171717",
+            "opacityToken": null,
+            "opacityNote": "소스가 opacity 토큰 대신 숫자 0.07 를 직접 사용",
+            "alpha": 0.07,
+            "alphaHex": "12"
+          },
+          {
+            "offsetX": "0px",
+            "offsetY": "10px",
+            "blur": "15px",
+            "spread": "-3px",
+            "color": "#17171712",
+            "atomic": "neutral.10",
+            "baseHex": "#171717",
+            "opacityToken": null,
+            "opacityNote": "소스가 opacity 토큰 대신 숫자 0.07 를 직접 사용",
+            "alpha": 0.07,
+            "alphaHex": "12"
+          }
+        ]
+      },
+      "dark": {
+        "value": "0px 4px 6px -2px #17171712, 0px 10px 15px -3px #17171712",
+        "layers": [
+          {
+            "offsetX": "0px",
+            "offsetY": "4px",
+            "blur": "6px",
+            "spread": "-2px",
+            "color": "#17171712",
+            "atomic": "neutral.10",
+            "baseHex": "#171717",
+            "opacityToken": null,
+            "opacityNote": "소스가 opacity 토큰 대신 숫자 0.07 를 직접 사용",
+            "alpha": 0.07,
+            "alphaHex": "12"
+          },
+          {
+            "offsetX": "0px",
+            "offsetY": "10px",
+            "blur": "15px",
+            "spread": "-3px",
+            "color": "#17171712",
+            "atomic": "neutral.10",
+            "baseHex": "#171717",
+            "opacityToken": null,
+            "opacityNote": "소스가 opacity 토큰 대신 숫자 0.07 를 직접 사용",
+            "alpha": 0.07,
+            "alphaHex": "12"
+          }
+        ]
+      }
+    },
+    "elevation.shadow.normal.large": {
+      "type": "shadow",
+      "usage": "Normal 그림자: 빛의 위치에 따라 아래쪽으로 그림자가 생기는 일반적인 경우 — 레벨 4 — 일시적으로 주요한 정보를 표시하는 더 높은 레이어의 경우",
+      "cssProperty": "box-shadow",
+      "cssVar": "--semantic-elevation-shadow-normal-large",
+      "light": {
+        "value": "0px 6px 10px -4px #17171714, 0px 16px 24px -6px #17171714",
+        "layers": [
+          {
+            "offsetX": "0px",
+            "offsetY": "6px",
+            "blur": "10px",
+            "spread": "-4px",
+            "color": "#17171714",
+            "atomic": "neutral.10",
+            "baseHex": "#171717",
+            "opacityToken": null,
+            "opacityNote": "소스가 opacity 토큰 대신 숫자 0.08 를 직접 사용",
+            "alpha": 0.08,
+            "alphaHex": "14"
+          },
+          {
+            "offsetX": "0px",
+            "offsetY": "16px",
+            "blur": "24px",
+            "spread": "-6px",
+            "color": "#17171714",
+            "atomic": "neutral.10",
+            "baseHex": "#171717",
+            "opacityToken": null,
+            "opacityNote": "소스가 opacity 토큰 대신 숫자 0.08 를 직접 사용",
+            "alpha": 0.08,
+            "alphaHex": "14"
+          }
+        ]
+      },
+      "dark": {
+        "value": "0px 6px 10px -4px #17171714, 0px 16px 24px -6px #17171714",
+        "layers": [
+          {
+            "offsetX": "0px",
+            "offsetY": "6px",
+            "blur": "10px",
+            "spread": "-4px",
+            "color": "#17171714",
+            "atomic": "neutral.10",
+            "baseHex": "#171717",
+            "opacityToken": null,
+            "opacityNote": "소스가 opacity 토큰 대신 숫자 0.08 를 직접 사용",
+            "alpha": 0.08,
+            "alphaHex": "14"
+          },
+          {
+            "offsetX": "0px",
+            "offsetY": "16px",
+            "blur": "24px",
+            "spread": "-6px",
+            "color": "#17171714",
+            "atomic": "neutral.10",
+            "baseHex": "#171717",
+            "opacityToken": null,
+            "opacityNote": "소스가 opacity 토큰 대신 숫자 0.08 를 직접 사용",
+            "alpha": 0.08,
+            "alphaHex": "14"
+          }
+        ]
+      }
+    },
+    "elevation.shadow.normal.xlarge": {
+      "type": "shadow",
+      "usage": "Normal 그림자: 빛의 위치에 따라 아래쪽으로 그림자가 생기는 일반적인 경우 — 레벨 5 — 사용자의 시선을 완전히 집중시켜야 하는 주요한 오버레이인 경우",
+      "cssProperty": "box-shadow",
+      "cssVar": "--semantic-elevation-shadow-normal-xlarge",
+      "light": {
+        "value": "0px 10px 15px -5px #1717171A, 0px 24px 38px -10px #1717171F",
+        "layers": [
+          {
+            "offsetX": "0px",
+            "offsetY": "10px",
+            "blur": "15px",
+            "spread": "-5px",
+            "color": "#1717171A",
+            "atomic": "neutral.10",
+            "baseHex": "#171717",
+            "opacityToken": null,
+            "opacityNote": "소스가 opacity 토큰 대신 숫자 0.1 를 직접 사용",
+            "alpha": 0.1,
+            "alphaHex": "1A"
+          },
+          {
+            "offsetX": "0px",
+            "offsetY": "24px",
+            "blur": "38px",
+            "spread": "-10px",
+            "color": "#1717171F",
+            "atomic": "neutral.10",
+            "baseHex": "#171717",
+            "opacityToken": null,
+            "opacityNote": "소스가 opacity 토큰 대신 숫자 0.12 를 직접 사용",
+            "alpha": 0.12,
+            "alphaHex": "1F"
+          }
+        ]
+      },
+      "dark": {
+        "value": "0px 10px 15px -5px #1717171A, 0px 24px 38px -10px #1717171F",
+        "layers": [
+          {
+            "offsetX": "0px",
+            "offsetY": "10px",
+            "blur": "15px",
+            "spread": "-5px",
+            "color": "#1717171A",
+            "atomic": "neutral.10",
+            "baseHex": "#171717",
+            "opacityToken": null,
+            "opacityNote": "소스가 opacity 토큰 대신 숫자 0.1 를 직접 사용",
+            "alpha": 0.1,
+            "alphaHex": "1A"
+          },
+          {
+            "offsetX": "0px",
+            "offsetY": "24px",
+            "blur": "38px",
+            "spread": "-10px",
+            "color": "#1717171F",
+            "atomic": "neutral.10",
+            "baseHex": "#171717",
+            "opacityToken": null,
+            "opacityNote": "소스가 opacity 토큰 대신 숫자 0.12 를 직접 사용",
+            "alpha": 0.12,
+            "alphaHex": "1F"
+          }
+        ]
+      }
+    },
+    "elevation.shadow.drop.xsmall": {
+      "type": "shadow",
+      "usage": "CSS filter: drop-shadow() 형식의 그림자 (문서에 drop 전용 설명 없음) — xsmall",
+      "cssProperty": "filter",
+      "cssVar": "--semantic-elevation-shadow-drop-xsmall",
+      "light": {
+        "value": "drop-shadow(0px 1px 0.5px #1717170D)",
+        "layers": [
+          {
+            "offsetX": "0px",
+            "offsetY": "1px",
+            "blur": "0.5px",
+            "color": "#1717170D",
+            "atomic": "neutral.10",
+            "baseHex": "#171717",
+            "opacityToken": null,
+            "opacityNote": "소스가 opacity 토큰 대신 숫자 0.05 를 직접 사용",
+            "alpha": 0.05,
+            "alphaHex": "0D"
+          }
+        ]
+      },
+      "dark": {
+        "value": "drop-shadow(0px 1px 0.5px #1717170D)",
+        "layers": [
+          {
+            "offsetX": "0px",
+            "offsetY": "1px",
+            "blur": "0.5px",
+            "color": "#1717170D",
+            "atomic": "neutral.10",
+            "baseHex": "#171717",
+            "opacityToken": null,
+            "opacityNote": "소스가 opacity 토큰 대신 숫자 0.05 를 직접 사용",
+            "alpha": 0.05,
+            "alphaHex": "0D"
+          }
+        ]
+      }
+    },
+    "elevation.shadow.drop.small": {
+      "type": "shadow",
+      "usage": "CSS filter: drop-shadow() 형식의 그림자 (문서에 drop 전용 설명 없음) — small",
+      "cssProperty": "filter",
+      "cssVar": "--semantic-elevation-shadow-drop-small",
+      "light": {
+        "value": "drop-shadow(0px 2px 1px #17171708) drop-shadow(0px 4px 2.5px #17171708)",
+        "layers": [
+          {
+            "offsetX": "0px",
+            "offsetY": "2px",
+            "blur": "1px",
+            "color": "#17171708",
+            "atomic": "neutral.10",
+            "baseHex": "#171717",
+            "opacityToken": null,
+            "opacityNote": "소스가 opacity 토큰 대신 숫자 0.03 를 직접 사용",
+            "alpha": 0.03,
+            "alphaHex": "08"
+          },
+          {
+            "offsetX": "0px",
+            "offsetY": "4px",
+            "blur": "2.5px",
+            "color": "#17171708",
+            "atomic": "neutral.10",
+            "baseHex": "#171717",
+            "opacityToken": null,
+            "opacityNote": "소스가 opacity 토큰 대신 숫자 0.03 를 직접 사용",
+            "alpha": 0.03,
+            "alphaHex": "08"
+          }
+        ]
+      },
+      "dark": {
+        "value": "drop-shadow(0px 2px 1px #17171708) drop-shadow(0px 4px 2.5px #17171708)",
+        "layers": [
+          {
+            "offsetX": "0px",
+            "offsetY": "2px",
+            "blur": "1px",
+            "color": "#17171708",
+            "atomic": "neutral.10",
+            "baseHex": "#171717",
+            "opacityToken": null,
+            "opacityNote": "소스가 opacity 토큰 대신 숫자 0.03 를 직접 사용",
+            "alpha": 0.03,
+            "alphaHex": "08"
+          },
+          {
+            "offsetX": "0px",
+            "offsetY": "4px",
+            "blur": "2.5px",
+            "color": "#17171708",
+            "atomic": "neutral.10",
+            "baseHex": "#171717",
+            "opacityToken": null,
+            "opacityNote": "소스가 opacity 토큰 대신 숫자 0.03 를 직접 사용",
+            "alpha": 0.03,
+            "alphaHex": "08"
+          }
+        ]
+      }
+    },
+    "elevation.shadow.drop.medium": {
+      "type": "shadow",
+      "usage": "CSS filter: drop-shadow() 형식의 그림자 (문서에 drop 전용 설명 없음) — medium",
+      "cssProperty": "filter",
+      "cssVar": "--semantic-elevation-shadow-drop-medium",
+      "light": {
+        "value": "drop-shadow(0px 4px 2px #17171709) drop-shadow(0px 10px 6px #17171709)",
+        "layers": [
+          {
+            "offsetX": "0px",
+            "offsetY": "4px",
+            "blur": "2px",
+            "color": "#17171709",
+            "atomic": "neutral.10",
+            "baseHex": "#171717",
+            "opacityToken": null,
+            "opacityNote": "소스가 opacity 토큰 대신 숫자 0.035 를 직접 사용",
+            "alpha": 0.035,
+            "alphaHex": "09"
+          },
+          {
+            "offsetX": "0px",
+            "offsetY": "10px",
+            "blur": "6px",
+            "color": "#17171709",
+            "atomic": "neutral.10",
+            "baseHex": "#171717",
+            "opacityToken": null,
+            "opacityNote": "소스가 opacity 토큰 대신 숫자 0.035 를 직접 사용",
+            "alpha": 0.035,
+            "alphaHex": "09"
+          }
+        ]
+      },
+      "dark": {
+        "value": "drop-shadow(0px 4px 2px #17171709) drop-shadow(0px 10px 6px #17171709)",
+        "layers": [
+          {
+            "offsetX": "0px",
+            "offsetY": "4px",
+            "blur": "2px",
+            "color": "#17171709",
+            "atomic": "neutral.10",
+            "baseHex": "#171717",
+            "opacityToken": null,
+            "opacityNote": "소스가 opacity 토큰 대신 숫자 0.035 를 직접 사용",
+            "alpha": 0.035,
+            "alphaHex": "09"
+          },
+          {
+            "offsetX": "0px",
+            "offsetY": "10px",
+            "blur": "6px",
+            "color": "#17171709",
+            "atomic": "neutral.10",
+            "baseHex": "#171717",
+            "opacityToken": null,
+            "opacityNote": "소스가 opacity 토큰 대신 숫자 0.035 를 직접 사용",
+            "alpha": 0.035,
+            "alphaHex": "09"
+          }
+        ]
+      }
+    },
+    "elevation.shadow.drop.large": {
+      "type": "shadow",
+      "usage": "CSS filter: drop-shadow() 형식의 그림자 (문서에 drop 전용 설명 없음) — large",
+      "cssProperty": "filter",
+      "cssVar": "--semantic-elevation-shadow-drop-large",
+      "light": {
+        "value": "drop-shadow(0px 6px 3px #1717170A) drop-shadow(0px 16px 9px #17171708)",
+        "layers": [
+          {
+            "offsetX": "0px",
+            "offsetY": "6px",
+            "blur": "3px",
+            "color": "#1717170A",
+            "atomic": "neutral.10",
+            "baseHex": "#171717",
+            "opacityToken": null,
+            "opacityNote": "소스가 opacity 토큰 대신 숫자 0.04 를 직접 사용",
+            "alpha": 0.04,
+            "alphaHex": "0A"
+          },
+          {
+            "offsetX": "0px",
+            "offsetY": "16px",
+            "blur": "9px",
+            "color": "#17171708",
+            "atomic": "neutral.10",
+            "baseHex": "#171717",
+            "opacityToken": null,
+            "opacityNote": "소스가 opacity 토큰 대신 숫자 0.03 를 직접 사용",
+            "alpha": 0.03,
+            "alphaHex": "08"
+          }
+        ]
+      },
+      "dark": {
+        "value": "drop-shadow(0px 6px 3px #1717170A) drop-shadow(0px 16px 9px #17171708)",
+        "layers": [
+          {
+            "offsetX": "0px",
+            "offsetY": "6px",
+            "blur": "3px",
+            "color": "#1717170A",
+            "atomic": "neutral.10",
+            "baseHex": "#171717",
+            "opacityToken": null,
+            "opacityNote": "소스가 opacity 토큰 대신 숫자 0.04 를 직접 사용",
+            "alpha": 0.04,
+            "alphaHex": "0A"
+          },
+          {
+            "offsetX": "0px",
+            "offsetY": "16px",
+            "blur": "9px",
+            "color": "#17171708",
+            "atomic": "neutral.10",
+            "baseHex": "#171717",
+            "opacityToken": null,
+            "opacityNote": "소스가 opacity 토큰 대신 숫자 0.03 를 직접 사용",
+            "alpha": 0.03,
+            "alphaHex": "08"
+          }
+        ]
+      }
+    },
+    "elevation.shadow.drop.xlarge": {
+      "type": "shadow",
+      "usage": "CSS filter: drop-shadow() 형식의 그림자 (문서에 drop 전용 설명 없음) — xlarge",
+      "cssProperty": "filter",
+      "cssVar": "--semantic-elevation-shadow-drop-xlarge",
+      "light": {
+        "value": "drop-shadow(0px 10px 5px #1717170D) drop-shadow(0px 24px 14px #1717170F)",
+        "layers": [
+          {
+            "offsetX": "0px",
+            "offsetY": "10px",
+            "blur": "5px",
+            "color": "#1717170D",
+            "atomic": "neutral.10",
+            "baseHex": "#171717",
+            "opacityToken": null,
+            "opacityNote": "소스가 opacity 토큰 대신 숫자 0.05 를 직접 사용",
+            "alpha": 0.05,
+            "alphaHex": "0D"
+          },
+          {
+            "offsetX": "0px",
+            "offsetY": "24px",
+            "blur": "14px",
+            "color": "#1717170F",
+            "atomic": "neutral.10",
+            "baseHex": "#171717",
+            "opacityToken": null,
+            "opacityNote": "소스가 opacity 토큰 대신 숫자 0.06 를 직접 사용",
+            "alpha": 0.06,
+            "alphaHex": "0F"
+          }
+        ]
+      },
+      "dark": {
+        "value": "drop-shadow(0px 10px 5px #1717170D) drop-shadow(0px 24px 14px #1717170F)",
+        "layers": [
+          {
+            "offsetX": "0px",
+            "offsetY": "10px",
+            "blur": "5px",
+            "color": "#1717170D",
+            "atomic": "neutral.10",
+            "baseHex": "#171717",
+            "opacityToken": null,
+            "opacityNote": "소스가 opacity 토큰 대신 숫자 0.05 를 직접 사용",
+            "alpha": 0.05,
+            "alphaHex": "0D"
+          },
+          {
+            "offsetX": "0px",
+            "offsetY": "24px",
+            "blur": "14px",
+            "color": "#1717170F",
+            "atomic": "neutral.10",
+            "baseHex": "#171717",
+            "opacityToken": null,
+            "opacityNote": "소스가 opacity 토큰 대신 숫자 0.06 를 직접 사용",
+            "alpha": 0.06,
+            "alphaHex": "0F"
+          }
+        ]
+      }
+    },
+    "elevation.shadow.spread.small": {
+      "type": "shadow",
+      "usage": "Spread 그림자: Dialog 처럼 그림자가 사방으로 고르게 퍼져야 하는 경우 — 레벨 1 — 배경과 콘텐츠의 경계 사방에 구분이 필요한 경우",
+      "cssProperty": "box-shadow",
+      "cssVar": "--semantic-elevation-shadow-spread-small",
+      "light": {
+        "value": "0px 0px 60px 0px #1717171A",
+        "layers": [
+          {
+            "offsetX": "0px",
+            "offsetY": "0px",
+            "blur": "60px",
+            "spread": "0px",
+            "color": "#1717171A",
+            "atomic": "neutral.10",
+            "baseHex": "#171717",
+            "opacityToken": null,
+            "opacityNote": "소스가 opacity 토큰 대신 숫자 0.1 를 직접 사용",
+            "alpha": 0.1,
+            "alphaHex": "1A"
+          }
+        ]
+      },
+      "dark": {
+        "value": "0px 0px 60px 0px #1717171A",
+        "layers": [
+          {
+            "offsetX": "0px",
+            "offsetY": "0px",
+            "blur": "60px",
+            "spread": "0px",
+            "color": "#1717171A",
+            "atomic": "neutral.10",
+            "baseHex": "#171717",
+            "opacityToken": null,
+            "opacityNote": "소스가 opacity 토큰 대신 숫자 0.1 를 직접 사용",
+            "alpha": 0.1,
+            "alphaHex": "1A"
+          }
+        ]
+      }
+    },
+    "elevation.shadow.spread.medium": {
+      "type": "shadow",
+      "usage": "Spread 그림자: Dialog 처럼 그림자가 사방으로 고르게 퍼져야 하는 경우 — 레벨 2 — 경계 분리와 함께, 보다 강조가 필요한 경우",
+      "cssProperty": "box-shadow",
+      "cssVar": "--semantic-elevation-shadow-spread-medium",
+      "light": {
+        "value": "0px 15px 75px 0px #17171729",
+        "layers": [
+          {
+            "offsetX": "0px",
+            "offsetY": "15px",
+            "blur": "75px",
+            "spread": "0px",
+            "color": "#17171729",
+            "atomic": "neutral.10",
+            "baseHex": "#171717",
+            "opacityToken": null,
+            "opacityNote": "소스가 opacity 토큰 대신 숫자 0.16 를 직접 사용",
+            "alpha": 0.16,
+            "alphaHex": "29"
+          }
+        ]
+      },
+      "dark": {
+        "value": "0px 15px 75px 0px #17171729",
+        "layers": [
+          {
+            "offsetX": "0px",
+            "offsetY": "15px",
+            "blur": "75px",
+            "spread": "0px",
+            "color": "#17171729",
+            "atomic": "neutral.10",
+            "baseHex": "#171717",
+            "opacityToken": null,
+            "opacityNote": "소스가 opacity 토큰 대신 숫자 0.16 를 직접 사용",
+            "alpha": 0.16,
+            "alphaHex": "29"
+          }
+        ]
+      }
+    }
+  },
+  "typography": {
+    "display1": {
+      "variant": "display1",
+      "fontSize": "3.5rem",
+      "lineHeight": "4.5rem",
+      "letterSpacing": "-0.0319em",
+      "fontWeight": {
+        "regular": 400,
+        "medium": 500,
+        "bold": 700
+      },
+      "cssVar": {
+        "fontSize": "--typography-display1-fontSize",
+        "lineHeight": "--typography-display1-lineHeight",
+        "letterSpacing": "--typography-display1-letterSpacing"
+      }
+    },
+    "display2": {
+      "variant": "display2",
+      "fontSize": "2.5rem",
+      "lineHeight": "3.25rem",
+      "letterSpacing": "-0.0282em",
+      "fontWeight": {
+        "regular": 400,
+        "medium": 500,
+        "bold": 700
+      },
+      "cssVar": {
+        "fontSize": "--typography-display2-fontSize",
+        "lineHeight": "--typography-display2-lineHeight",
+        "letterSpacing": "--typography-display2-letterSpacing"
+      }
+    },
+    "display3": {
+      "variant": "display3",
+      "fontSize": "2.25rem",
+      "lineHeight": "3rem",
+      "letterSpacing": "-0.027em",
+      "fontWeight": {
+        "regular": 400,
+        "medium": 500,
+        "bold": 700
+      },
+      "cssVar": {
+        "fontSize": "--typography-display3-fontSize",
+        "lineHeight": "--typography-display3-lineHeight",
+        "letterSpacing": "--typography-display3-letterSpacing"
+      }
+    },
+    "title1": {
+      "variant": "title1",
+      "fontSize": "2rem",
+      "lineHeight": "2.75rem",
+      "letterSpacing": "-0.0253em",
+      "fontWeight": {
+        "regular": 400,
+        "medium": 500,
+        "bold": 700
+      },
+      "cssVar": {
+        "fontSize": "--typography-title1-fontSize",
+        "lineHeight": "--typography-title1-lineHeight",
+        "letterSpacing": "--typography-title1-letterSpacing"
+      }
+    },
+    "title2": {
+      "variant": "title2",
+      "fontSize": "1.75rem",
+      "lineHeight": "2.375rem",
+      "letterSpacing": "-0.0236em",
+      "fontWeight": {
+        "regular": 400,
+        "medium": 500,
+        "bold": 700
+      },
+      "cssVar": {
+        "fontSize": "--typography-title2-fontSize",
+        "lineHeight": "--typography-title2-lineHeight",
+        "letterSpacing": "--typography-title2-letterSpacing"
+      }
+    },
+    "title3": {
+      "variant": "title3",
+      "fontSize": "1.5rem",
+      "lineHeight": "2rem",
+      "letterSpacing": "-0.023em",
+      "fontWeight": {
+        "regular": 400,
+        "medium": 500,
+        "bold": 700
+      },
+      "cssVar": {
+        "fontSize": "--typography-title3-fontSize",
+        "lineHeight": "--typography-title3-lineHeight",
+        "letterSpacing": "--typography-title3-letterSpacing"
+      }
+    },
+    "heading1": {
+      "variant": "heading1",
+      "fontSize": "1.375rem",
+      "lineHeight": "1.875rem",
+      "letterSpacing": "-0.0194em",
+      "fontWeight": {
+        "regular": 400,
+        "medium": 500,
+        "bold": 600
+      },
+      "cssVar": {
+        "fontSize": "--typography-heading1-fontSize",
+        "lineHeight": "--typography-heading1-lineHeight",
+        "letterSpacing": "--typography-heading1-letterSpacing"
+      }
+    },
+    "heading2": {
+      "variant": "heading2",
+      "fontSize": "1.25rem",
+      "lineHeight": "1.75rem",
+      "letterSpacing": "-0.012em",
+      "fontWeight": {
+        "regular": 400,
+        "medium": 500,
+        "bold": 600
+      },
+      "cssVar": {
+        "fontSize": "--typography-heading2-fontSize",
+        "lineHeight": "--typography-heading2-lineHeight",
+        "letterSpacing": "--typography-heading2-letterSpacing"
+      }
+    },
+    "headline1": {
+      "variant": "headline1",
+      "fontSize": "1.125rem",
+      "lineHeight": "1.625rem",
+      "letterSpacing": "-0.002em",
+      "fontWeight": {
+        "regular": 400,
+        "medium": 500,
+        "bold": 600
+      },
+      "cssVar": {
+        "fontSize": "--typography-headline1-fontSize",
+        "lineHeight": "--typography-headline1-lineHeight",
+        "letterSpacing": "--typography-headline1-letterSpacing"
+      }
+    },
+    "headline2": {
+      "variant": "headline2",
+      "fontSize": "1.0625rem",
+      "lineHeight": "1.5rem",
+      "letterSpacing": "0em",
+      "fontWeight": {
+        "regular": 400,
+        "medium": 500,
+        "bold": 600
+      },
+      "cssVar": {
+        "fontSize": "--typography-headline2-fontSize",
+        "lineHeight": "--typography-headline2-lineHeight",
+        "letterSpacing": "--typography-headline2-letterSpacing"
+      }
+    },
+    "body1": {
+      "variant": "body1",
+      "fontSize": "1rem",
+      "lineHeight": "1.5rem",
+      "letterSpacing": "0.0057em",
+      "fontWeight": {
+        "regular": 400,
+        "medium": 500,
+        "bold": 600
+      },
+      "cssVar": {
+        "fontSize": "--typography-body1-fontSize",
+        "lineHeight": "--typography-body1-lineHeight",
+        "letterSpacing": "--typography-body1-letterSpacing"
+      }
+    },
+    "body1Reading": {
+      "variant": "body1-reading",
+      "fontSize": "1rem",
+      "lineHeight": "1.625rem",
+      "letterSpacing": "0.0057em",
+      "fontWeight": {
+        "regular": 400,
+        "medium": 500,
+        "bold": 600
+      },
+      "cssVar": {
+        "fontSize": "--typography-body1Reading-fontSize",
+        "lineHeight": "--typography-body1Reading-lineHeight",
+        "letterSpacing": "--typography-body1Reading-letterSpacing"
+      }
+    },
+    "body2": {
+      "variant": "body2",
+      "fontSize": "0.9375rem",
+      "lineHeight": "1.375rem",
+      "letterSpacing": "0.0096em",
+      "fontWeight": {
+        "regular": 400,
+        "medium": 500,
+        "bold": 600
+      },
+      "cssVar": {
+        "fontSize": "--typography-body2-fontSize",
+        "lineHeight": "--typography-body2-lineHeight",
+        "letterSpacing": "--typography-body2-letterSpacing"
+      }
+    },
+    "body2Reading": {
+      "variant": "body2-reading",
+      "fontSize": "0.9375rem",
+      "lineHeight": "1.5rem",
+      "letterSpacing": "0.0096em",
+      "fontWeight": {
+        "regular": 400,
+        "medium": 500,
+        "bold": 600
+      },
+      "cssVar": {
+        "fontSize": "--typography-body2Reading-fontSize",
+        "lineHeight": "--typography-body2Reading-lineHeight",
+        "letterSpacing": "--typography-body2Reading-letterSpacing"
+      }
+    },
+    "label1": {
+      "variant": "label1",
+      "fontSize": "0.875rem",
+      "lineHeight": "1.25rem",
+      "letterSpacing": "0.0145em",
+      "fontWeight": {
+        "regular": 400,
+        "medium": 500,
+        "bold": 600
+      },
+      "cssVar": {
+        "fontSize": "--typography-label1-fontSize",
+        "lineHeight": "--typography-label1-lineHeight",
+        "letterSpacing": "--typography-label1-letterSpacing"
+      }
+    },
+    "label1Reading": {
+      "variant": "label1-reading",
+      "fontSize": "0.875rem",
+      "lineHeight": "1.375rem",
+      "letterSpacing": "0.0145em",
+      "fontWeight": {
+        "regular": 400,
+        "medium": 500,
+        "bold": 600
+      },
+      "cssVar": {
+        "fontSize": "--typography-label1Reading-fontSize",
+        "lineHeight": "--typography-label1Reading-lineHeight",
+        "letterSpacing": "--typography-label1Reading-letterSpacing"
+      }
+    },
+    "label2": {
+      "variant": "label2",
+      "fontSize": "0.8125rem",
+      "lineHeight": "1.125rem",
+      "letterSpacing": "0.0194em",
+      "fontWeight": {
+        "regular": 400,
+        "medium": 500,
+        "bold": 600
+      },
+      "cssVar": {
+        "fontSize": "--typography-label2-fontSize",
+        "lineHeight": "--typography-label2-lineHeight",
+        "letterSpacing": "--typography-label2-letterSpacing"
+      }
+    },
+    "caption1": {
+      "variant": "caption1",
+      "fontSize": "0.75rem",
+      "lineHeight": "1rem",
+      "letterSpacing": "0.0252em",
+      "fontWeight": {
+        "regular": 400,
+        "medium": 500,
+        "bold": 600
+      },
+      "cssVar": {
+        "fontSize": "--typography-caption1-fontSize",
+        "lineHeight": "--typography-caption1-lineHeight",
+        "letterSpacing": "--typography-caption1-letterSpacing"
+      }
+    },
+    "caption2": {
+      "variant": "caption2",
+      "fontSize": "0.6875rem",
+      "lineHeight": "0.875rem",
+      "letterSpacing": "0.0311em",
+      "fontWeight": {
+        "regular": 400,
+        "medium": 500,
+        "bold": 600
+      },
+      "cssVar": {
+        "fontSize": "--typography-caption2-fontSize",
+        "lineHeight": "--typography-caption2-lineHeight",
+        "letterSpacing": "--typography-caption2-letterSpacing"
+      }
+    }
+  },
+  "fontFamily": {
+    "default": {
+      "value": "'Pretendard Variable', 'Pretendard JP Variable', Pretendard, 'Pretendard JP', -apple-system, BlinkMacSystemFont, system-ui, Roboto, 'Helvetica Neue', 'Segoe UI', 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', sans-serif",
+      "families": [
+        "'Pretendard Variable'",
+        "'Pretendard JP Variable'",
+        "Pretendard",
+        "'Pretendard JP'",
+        "-apple-system",
+        "BlinkMacSystemFont",
+        "system-ui",
+        "Roboto",
+        "'Helvetica Neue'",
+        "'Segoe UI'",
+        "'Apple SD Gothic Neo'",
+        "'Noto Sans KR'",
+        "'Malgun Gothic'",
+        "'Apple Color Emoji'",
+        "'Segoe UI Emoji'",
+        "'Segoe UI Symbol'",
+        "sans-serif"
+      ],
+      "usage": "기본 글꼴 스택 — 본문과 입력 요소(body, textarea, input)에 적용. Pretendard 를 먼저 쓰고 없으면 시스템 글꼴로 대체",
+      "appliesTo": "body, textarea, input",
+      "cssVar": "--font-family-default",
+      "cssVarNote": "원본에는 글꼴 CSS 변수가 없음 (reset.css 에 값이 직접 적힘). 변수 이름은 이 토큰 파일에서 붙인 것",
+      "source": "packages/core/scripts/reset.mjs:144-162"
+    },
+    "ja": {
+      "value": "'Pretendard JP Variable', 'Pretendard Variable', 'Pretendard JP', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, Roboto, 'Helvetica Neue', 'Segoe UI', 'Hiragino Sans', 'Apple SD Gothic Neo', Meiryo, 'Noto Sans JP', 'Noto Sans KR', 'Malgun Gothic', Osaka, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', sans-serif",
+      "families": [
+        "'Pretendard JP Variable'",
+        "'Pretendard Variable'",
+        "'Pretendard JP'",
+        "Pretendard",
+        "-apple-system",
+        "BlinkMacSystemFont",
+        "system-ui",
+        "Roboto",
+        "'Helvetica Neue'",
+        "'Segoe UI'",
+        "'Hiragino Sans'",
+        "'Apple SD Gothic Neo'",
+        "Meiryo",
+        "'Noto Sans JP'",
+        "'Noto Sans KR'",
+        "'Malgun Gothic'",
+        "Osaka",
+        "'Apple Color Emoji'",
+        "'Segoe UI Emoji'",
+        "'Segoe UI Symbol'",
+        "sans-serif"
+      ],
+      "usage": "일본어 글꼴 스택 — html 의 lang 이 ja 일 때 본문과 입력 요소에 적용. Pretendard JP 를 먼저 씀",
+      "appliesTo": "html:lang(ja) body, html:lang(ja) textarea, html:lang(ja) input",
+      "cssVar": "--font-family-ja",
+      "cssVarNote": "원본에는 글꼴 CSS 변수가 없음 (reset.css 에 값이 직접 적힘). 변수 이름은 이 토큰 파일에서 붙인 것",
+      "source": "packages/core/scripts/reset.mjs:165-189"
+    }
+  },
+  "radius": {
+    "0": {
+      "value": "0px",
+      "usage": "사용 컴포넌트: icon-button, modal, page-counter, thumbnail",
+      "themeToken": "radius.0",
+      "writtenAs": ["0", "0px"],
+      "components": ["icon-button", "modal", "page-counter", "thumbnail"],
+      "occurrences": 5,
+      "sources": [
+        "packages/core/src/components/icon-button/style.ts:348",
+        "packages/core/src/components/icon-button/style.ts:354",
+        "packages/core/src/components/modal/style.ts:371",
+        "packages/core/src/components/page-counter/style.ts:55",
+        "packages/core/src/components/thumbnail/style.ts:102"
+      ]
+    },
+    "3": {
+      "value": "3px",
+      "usage": "사용 컴포넌트: skeleton",
+      "themeToken": null,
+      "writtenAs": ["3px"],
+      "components": ["skeleton"],
+      "occurrences": 1,
+      "sources": ["packages/core/src/components/skeleton/style.ts:128"]
+    },
+    "5": {
+      "value": "5px",
+      "usage": "사용 컴포넌트: checkbox",
+      "themeToken": null,
+      "writtenAs": ["5px"],
+      "components": ["checkbox"],
+      "occurrences": 1,
+      "sources": ["packages/core/src/components/checkbox/style.ts:37"]
+    },
+    "6": {
+      "value": "6px",
+      "usage": "사용 컴포넌트: tooltip",
+      "themeToken": null,
+      "writtenAs": ["6px"],
+      "components": ["tooltip"],
+      "occurrences": 1,
+      "sources": ["packages/core/src/components/tooltip/style.ts:61"]
+    },
+    "8": {
+      "value": "8px",
+      "usage": "사용 컴포넌트: avatar, button, chip, content-badge, date-range-calendar, filter-button, icon-button, segmented-control, text-button, text-field, time-view, tooltip",
+      "themeToken": "radius.8",
+      "writtenAs": ["8px", "theme.radius[8]"],
+      "components": [
+        "avatar",
+        "button",
+        "chip",
+        "content-badge",
+        "date-range-calendar",
+        "filter-button",
+        "icon-button",
+        "segmented-control",
+        "text-button",
+        "text-field",
+        "time-view",
+        "tooltip"
+      ],
+      "occurrences": 23,
+      "sources": [
+        "packages/core/src/components/avatar/style.ts:204",
+        "packages/core/src/components/button/style.ts:177",
+        "packages/core/src/components/chip/style.ts:57",
+        "packages/core/src/components/content-badge/style.ts:60",
+        "packages/core/src/components/content-badge/style.ts:71",
+        "packages/core/src/components/date-range-calendar/style.ts:123",
+        "packages/core/src/components/filter-button/style.ts:55",
+        "packages/core/src/components/segmented-control/style.ts:52",
+        "packages/core/src/components/segmented-control/style.ts:62",
+        "packages/core/src/components/segmented-control/style.ts:171",
+        "packages/core/src/components/segmented-control/style.ts:180",
+        "packages/core/src/components/segmented-control/style.ts:204",
+        "packages/core/src/components/segmented-control/style.ts:215",
+        "packages/core/src/components/text-button/style.ts:149",
+        "packages/core/src/components/text-field/style.ts:254",
+        "packages/core/src/components/time-view/style.ts:58",
+        "packages/core/src/components/time-view/style.ts:59",
+        "packages/core/src/components/time-view/style.ts:63",
+        "packages/core/src/components/time-view/style.ts:64",
+        "packages/core/src/components/time-view/style.ts:68",
+        "packages/core/src/components/tooltip/style.ts:96",
+        "packages/core/src/components/icon-button/constants.ts:36 (via theme.radius[preset.radius])",
+        "packages/core/src/components/icon-button/constants.ts:37 (via theme.radius[preset.radius])"
+      ]
+    },
+    "10": {
+      "value": "10px",
+      "usage": "사용 컴포넌트: avatar, button, chip, content-badge, filter-button, icon-button, pagination, scroll-area, section-header, segmented-control, text-button, text-field",
+      "themeToken": "radius.10",
+      "writtenAs": ["10px", "theme.radius[10]"],
+      "components": [
+        "avatar",
+        "button",
+        "chip",
+        "content-badge",
+        "filter-button",
+        "icon-button",
+        "pagination",
+        "scroll-area",
+        "section-header",
+        "segmented-control",
+        "text-button",
+        "text-field"
+      ],
+      "occurrences": 18,
+      "sources": [
+        "packages/core/src/components/avatar/style.ts:196",
+        "packages/core/src/components/button/style.ts:145",
+        "packages/core/src/components/chip/style.ts:72",
+        "packages/core/src/components/chip/style.ts:87",
+        "packages/core/src/components/content-badge/style.ts:49",
+        "packages/core/src/components/filter-button/style.ts:78",
+        "packages/core/src/components/filter-button/style.ts:100",
+        "packages/core/src/components/pagination/style.ts:58",
+        "packages/core/src/components/scroll-area/style.ts:115",
+        "packages/core/src/components/section-header/style.ts:135",
+        "packages/core/src/components/segmented-control/style.ts:42",
+        "packages/core/src/components/segmented-control/style.ts:57",
+        "packages/core/src/components/segmented-control/style.ts:162",
+        "packages/core/src/components/segmented-control/style.ts:193",
+        "packages/core/src/components/text-button/style.ts:124",
+        "packages/core/src/components/text-field/style.ts:237",
+        "packages/core/src/components/icon-button/constants.ts:34 (via theme.radius[preset.radius])",
+        "packages/core/src/components/icon-button/constants.ts:35 (via theme.radius[preset.radius])"
+      ]
+    },
+    "12": {
+      "value": "12px",
+      "usage": "사용 컴포넌트: alert, avatar, button, card, chip, date-picker, date-range-picker, filter-button, list, popover, search-field, section-message, segmented-control, select, snackbar, table, text-area, text-field, thumbnail, time-picker, toast",
+      "themeToken": "radius.12",
+      "writtenAs": ["12px", "theme.radius[12]"],
+      "components": [
+        "alert",
+        "avatar",
+        "button",
+        "card",
+        "chip",
+        "date-picker",
+        "date-range-picker",
+        "filter-button",
+        "list",
+        "popover",
+        "search-field",
+        "section-message",
+        "segmented-control",
+        "select",
+        "snackbar",
+        "table",
+        "text-area",
+        "text-field",
+        "thumbnail",
+        "time-picker",
+        "toast"
+      ],
+      "occurrences": 21,
+      "sources": [
+        "packages/core/src/components/alert/style.ts:38",
+        "packages/core/src/components/avatar/style.ts:188",
+        "packages/core/src/components/button/style.ts:113",
+        "packages/core/src/components/card/style.ts:234",
+        "packages/core/src/components/chip/style.ts:103",
+        "packages/core/src/components/date-picker/style.ts:8",
+        "packages/core/src/components/date-range-picker/style.ts:8",
+        "packages/core/src/components/filter-button/style.ts:122",
+        "packages/core/src/components/list/style.ts:345",
+        "packages/core/src/components/popover/style.ts:35",
+        "packages/core/src/components/search-field/style.ts:161",
+        "packages/core/src/components/section-message/style.ts:10",
+        "packages/core/src/components/segmented-control/style.ts:47",
+        "packages/core/src/components/select/style.ts:176",
+        "packages/core/src/components/snackbar/style.ts:45",
+        "packages/core/src/components/table/style.ts:16",
+        "packages/core/src/components/text-area/style.ts:127",
+        "packages/core/src/components/text-field/style.ts:242",
+        "packages/core/src/components/thumbnail/style.ts:96",
+        "packages/core/src/components/time-picker/style.ts:8",
+        "packages/core/src/components/toast/style.ts:40"
+      ]
+    },
+    "14": {
+      "value": "14px",
+      "usage": "사용 컴포넌트: avatar, button, search-field, segmented-control, select, text-area, text-field",
+      "themeToken": "radius.14",
+      "writtenAs": ["theme.radius[14]"],
+      "components": [
+        "avatar",
+        "button",
+        "search-field",
+        "segmented-control",
+        "select",
+        "text-area",
+        "text-field"
+      ],
+      "occurrences": 7,
+      "sources": [
+        "packages/core/src/components/avatar/style.ts:180",
+        "packages/core/src/components/button/style.ts:81",
+        "packages/core/src/components/search-field/style.ts:143",
+        "packages/core/src/components/segmented-control/style.ts:37",
+        "packages/core/src/components/select/style.ts:143",
+        "packages/core/src/components/text-area/style.ts:108",
+        "packages/core/src/components/text-field/style.ts:225"
+      ]
+    },
+    "16": {
+      "value": "16px",
+      "usage": "사용 컴포넌트: autocomplete, avatar, list, menu, popover",
+      "themeToken": "radius.16",
+      "writtenAs": ["16px", "theme.radius[16]"],
+      "components": ["autocomplete", "avatar", "list", "menu", "popover"],
+      "occurrences": 5,
+      "sources": [
+        "packages/core/src/components/autocomplete/style.ts:8",
+        "packages/core/src/components/avatar/style.ts:172",
+        "packages/core/src/components/list/style.ts:231",
+        "packages/core/src/components/menu/style.ts:14",
+        "packages/core/src/components/popover/style.ts:15"
+      ]
+    },
+    "24": {
+      "value": "24px",
+      "usage": "사용 컴포넌트: modal",
+      "themeToken": "radius.24",
+      "writtenAs": ["24px"],
+      "components": ["modal"],
+      "occurrences": 3,
+      "sources": [
+        "packages/core/src/components/modal/style.ts:268",
+        "packages/core/src/components/modal/style.ts:298",
+        "packages/core/src/components/modal/style.ts:328"
+      ]
+    },
+    "75": {
+      "value": "75px",
+      "usage": "사용 컴포넌트: switch",
+      "themeToken": null,
+      "writtenAs": ["75px"],
+      "components": ["switch"],
+      "occurrences": 1,
+      "sources": ["packages/core/src/components/switch/style.ts:122"]
+    },
+    "100": {
+      "value": "100px",
+      "usage": "사용 컴포넌트: switch",
+      "themeToken": null,
+      "writtenAs": ["100px"],
+      "components": ["switch"],
+      "occurrences": 1,
+      "sources": ["packages/core/src/components/switch/style.ts:113"]
+    },
+    "999": {
+      "value": "999px",
+      "usage": "사용 컴포넌트: progress-step-indicator, section-message, toast",
+      "themeToken": null,
+      "writtenAs": ["999px"],
+      "components": ["progress-step-indicator", "section-message", "toast"],
+      "occurrences": 6,
+      "sources": [
+        "packages/core/src/components/progress-step-indicator/style.ts:47",
+        "packages/core/src/components/progress-step-indicator/style.ts:48",
+        "packages/core/src/components/progress-step-indicator/style.ts:52",
+        "packages/core/src/components/progress-step-indicator/style.ts:53",
+        "packages/core/src/components/section-message/style.ts:75",
+        "packages/core/src/components/toast/style.ts:95"
+      ]
+    },
+    "1000": {
+      "value": "1000px",
+      "usage": "사용 컴포넌트: modal, page-counter, pagination-dots, play-badge, slider, switch",
+      "themeToken": null,
+      "writtenAs": ["1000px"],
+      "components": [
+        "modal",
+        "page-counter",
+        "pagination-dots",
+        "play-badge",
+        "slider",
+        "switch"
+      ],
+      "occurrences": 6,
+      "sources": [
+        "packages/core/src/components/modal/style.ts:891",
+        "packages/core/src/components/page-counter/style.ts:23",
+        "packages/core/src/components/pagination-dots/style.ts:160",
+        "packages/core/src/components/play-badge/style.ts:14",
+        "packages/core/src/components/slider/style.ts:11",
+        "packages/core/src/components/switch/style.ts:38"
+      ]
+    },
+    "10000": {
+      "value": "10000px",
+      "usage": "사용 컴포넌트: date-calendar",
+      "themeToken": null,
+      "writtenAs": ["10000px"],
+      "components": ["date-calendar"],
+      "occurrences": 1,
+      "sources": ["packages/core/src/components/date-calendar/style.ts:68"]
+    },
+    "full": {
+      "value": "9999px",
+      "usage": "사용 컴포넌트: avatar, check-mark, checkbox, icon-button, progress-tracker, push-badge, radio, round-checkbox, slider, stepper, toggle-icon",
+      "themeToken": "radius.full",
+      "writtenAs": ["9999px", "theme.radius['full']"],
+      "components": [
+        "avatar",
+        "check-mark",
+        "checkbox",
+        "icon-button",
+        "progress-tracker",
+        "push-badge",
+        "radio",
+        "round-checkbox",
+        "slider",
+        "stepper",
+        "toggle-icon"
+      ],
+      "occurrences": 16,
+      "sources": [
+        "packages/core/src/components/avatar/style.ts:95",
+        "packages/core/src/components/avatar/style.ts:98",
+        "packages/core/src/components/avatar/style.ts:103",
+        "packages/core/src/components/check-mark/style.ts:18",
+        "packages/core/src/components/check-mark/style.ts:32",
+        "packages/core/src/components/checkbox/style.ts:45",
+        "packages/core/src/components/icon-button/style.ts:30",
+        "packages/core/src/components/progress-tracker/style.ts:96",
+        "packages/core/src/components/push-badge/style.ts:280",
+        "packages/core/src/components/push-badge/style.ts:290",
+        "packages/core/src/components/radio/style.ts:23",
+        "packages/core/src/components/round-checkbox/style.ts:12",
+        "packages/core/src/components/round-checkbox/style.ts:15",
+        "packages/core/src/components/slider/style.ts:61",
+        "packages/core/src/components/stepper/style.ts:29",
+        "packages/core/src/components/toggle-icon/style.ts:16"
+      ]
+    },
+    "32-32-0-0": {
+      "value": "32px 32px 0px 0px",
+      "usage": "사용 컴포넌트: modal",
+      "themeToken": null,
+      "writtenAs": ["32px 32px 0px 0px"],
+      "components": ["modal"],
+      "occurrences": 1,
+      "sources": ["packages/core/src/components/modal/style.ts:453"]
+    },
+    "50pct": {
+      "value": "50%",
+      "usage": "사용 컴포넌트: skeleton",
+      "themeToken": null,
+      "writtenAs": ["50%"],
+      "components": ["skeleton"],
+      "occurrences": 1,
+      "sources": ["packages/core/src/components/skeleton/style.ts:154"]
+    }
+  },
+  "radiusDynamic": [
+    {
+      "where": "packages/core/src/components/avatar/style.ts:119",
+      "expr": "border-radius: ${ typeof rounded === 'number' ? `${rounded}px` : rounded };",
+      "resolution": "academy/company variant: rounded = size별 theme.radius[16|14|12|10|8] (radius 에 포함됨) 또는 size 가 숫자일 때 Math.ceil((size*0.25)/2)*2+2 px. ::before·with-interaction 은 rounded + 8px"
+    },
+    {
+      "where": "packages/core/src/components/avatar/style.ts:124",
+      "expr": "border-radius: ${ typeof rounded === 'number' ? `${rounded + 8}px`",
+      "resolution": "academy/company variant: rounded = size별 theme.radius[16|14|12|10|8] (radius 에 포함됨) 또는 size 가 숫자일 때 Math.ceil((size*0.25)/2)*2+2 px. ::before·with-interaction 은 rounded + 8px"
+    },
+    {
+      "where": "packages/core/src/components/avatar/style.ts:133",
+      "expr": "border-radius: ${ typeof rounded === 'number' ? `${rounded + 8}px`",
+      "resolution": "academy/company variant: rounded = size별 theme.radius[16|14|12|10|8] (radius 에 포함됨) 또는 size 가 숫자일 때 Math.ceil((size*0.25)/2)*2+2 px. ::before·with-interaction 은 rounded + 8px"
+    },
+    {
+      "where": "packages/core/src/components/icon-button/style.ts:111",
+      "expr": "${nearestRadiusToken(theme, box * RADIUS_RATIO)}",
+      "resolution": "nearestRadiusToken(theme, box * 0.3): theme.radius 키 중 값 이하로 가장 가까운 토큰 (런타임 계산, 정적 값 아님)"
+    },
+    {
+      "where": "packages/core/src/components/icon-button/style.ts:131",
+      "expr": "${theme.radius[preset.radius]}",
+      "resolution": "preset.radius = icon-button/constants.ts 의 10 / 8 → radius.10, radius.8 에 포함됨"
+    },
+    {
+      "where": "packages/core/src/components/icon-button/style.ts:166",
+      "expr": "${radius}",
+      "resolution": "nearestRadiusToken(theme, box * 0.3): theme.radius 키 중 값 이하로 가장 가까운 토큰 (런타임 계산, 정적 값 아님)"
+    },
+    {
+      "where": "packages/core/src/components/skeleton/style.ts:146",
+      "expr": "${toCssValue(radius)}",
+      "resolution": "radius prop 값을 그대로 사용 (기본값 \"initial\")"
+    }
+  ],
+  "spacing": {
+    "0": {
+      "value": "0px",
+      "usage": "간격 0 — 간격 없음",
+      "primitiveRef": "primitive.0",
+      "cssVar": "--spacing-0",
+      "source": "packages/theme/src/theme/spacing/index.ts:4"
+    },
+    "2": {
+      "value": "2px",
+      "usage": "간격 2px — 2px 단위 시각 보정용 (공식 문서: 시각 보정이 필요할 때 기본적으로 2px 단위)",
+      "primitiveRef": "primitive.2",
+      "cssVar": "--spacing-2",
+      "source": "packages/theme/src/theme/spacing/index.ts:6"
+    },
+    "4": {
+      "value": "4px",
+      "usage": "간격 4px — 4배수 기본 간격 (공식 문서: 4배수 간격으로 구성하는 것을 권장)",
+      "primitiveRef": "primitive.4",
+      "cssVar": "--spacing-4",
+      "source": "packages/theme/src/theme/spacing/index.ts:7"
+    },
+    "6": {
+      "value": "6px",
+      "usage": "간격 6px — 2px 단위 시각 보정용 (공식 문서: 시각 보정이 필요할 때 기본적으로 2px 단위)",
+      "primitiveRef": "primitive.6",
+      "cssVar": "--spacing-6",
+      "source": "packages/theme/src/theme/spacing/index.ts:8"
+    },
+    "8": {
+      "value": "8px",
+      "usage": "간격 8px — 4배수 기본 간격 (공식 문서: 4배수 간격으로 구성하는 것을 권장)",
+      "primitiveRef": "primitive.8",
+      "cssVar": "--spacing-8",
+      "source": "packages/theme/src/theme/spacing/index.ts:9"
+    },
+    "10": {
+      "value": "10px",
+      "usage": "간격 10px — 2px 단위 시각 보정용 (공식 문서: 시각 보정이 필요할 때 기본적으로 2px 단위)",
+      "primitiveRef": "primitive.10",
+      "cssVar": "--spacing-10",
+      "source": "packages/theme/src/theme/spacing/index.ts:10"
+    },
+    "12": {
+      "value": "12px",
+      "usage": "간격 12px — 4배수 기본 간격 (공식 문서: 4배수 간격으로 구성하는 것을 권장)",
+      "primitiveRef": "primitive.12",
+      "cssVar": "--spacing-12",
+      "source": "packages/theme/src/theme/spacing/index.ts:11"
+    },
+    "14": {
+      "value": "14px",
+      "usage": "간격 14px — 2px 단위 시각 보정용 (공식 문서: 시각 보정이 필요할 때 기본적으로 2px 단위)",
+      "primitiveRef": "primitive.14",
+      "cssVar": "--spacing-14",
+      "source": "packages/theme/src/theme/spacing/index.ts:12"
+    },
+    "16": {
+      "value": "16px",
+      "usage": "간격 16px — 4배수 기본 간격 (공식 문서: 4배수 간격으로 구성하는 것을 권장)",
+      "primitiveRef": "primitive.16",
+      "cssVar": "--spacing-16",
+      "source": "packages/theme/src/theme/spacing/index.ts:13"
+    },
+    "20": {
+      "value": "20px",
+      "usage": "간격 20px — 4배수 기본 간격 (공식 문서: 4배수 간격으로 구성하는 것을 권장)",
+      "primitiveRef": "primitive.20",
+      "cssVar": "--spacing-20",
+      "source": "packages/theme/src/theme/spacing/index.ts:14"
+    },
+    "24": {
+      "value": "24px",
+      "usage": "간격 24px — 4배수 기본 간격 (공식 문서: 4배수 간격으로 구성하는 것을 권장)",
+      "primitiveRef": "primitive.24",
+      "cssVar": "--spacing-24",
+      "source": "packages/theme/src/theme/spacing/index.ts:15"
+    },
+    "32": {
+      "value": "32px",
+      "usage": "간격 32px — 4배수 기본 간격 (공식 문서: 4배수 간격으로 구성하는 것을 권장)",
+      "primitiveRef": "primitive.32",
+      "cssVar": "--spacing-32",
+      "source": "packages/theme/src/theme/spacing/index.ts:16"
+    },
+    "40": {
+      "value": "40px",
+      "usage": "간격 40px — 4배수 기본 간격 (공식 문서: 4배수 간격으로 구성하는 것을 권장)",
+      "primitiveRef": "primitive.40",
+      "cssVar": "--spacing-40",
+      "source": "packages/theme/src/theme/spacing/index.ts:17"
+    },
+    "48": {
+      "value": "48px",
+      "usage": "간격 48px — 4배수 기본 간격 (공식 문서: 4배수 간격으로 구성하는 것을 권장)",
+      "primitiveRef": "primitive.48",
+      "cssVar": "--spacing-48",
+      "source": "packages/theme/src/theme/spacing/index.ts:18"
+    },
+    "56": {
+      "value": "56px",
+      "usage": "간격 56px — 4배수 기본 간격 (공식 문서: 4배수 간격으로 구성하는 것을 권장)",
+      "primitiveRef": "primitive.56",
+      "cssVar": "--spacing-56",
+      "source": "packages/theme/src/theme/spacing/index.ts:19"
+    },
+    "64": {
+      "value": "64px",
+      "usage": "간격 64px — 4배수 기본 간격 (공식 문서: 4배수 간격으로 구성하는 것을 권장)",
+      "primitiveRef": "primitive.64",
+      "cssVar": "--spacing-64",
+      "source": "packages/theme/src/theme/spacing/index.ts:20"
+    },
+    "72": {
+      "value": "72px",
+      "usage": "간격 72px — 4배수 기본 간격 (공식 문서: 4배수 간격으로 구성하는 것을 권장)",
+      "primitiveRef": "primitive.72",
+      "cssVar": "--spacing-72",
+      "source": "packages/theme/src/theme/spacing/index.ts:21"
+    },
+    "80": {
+      "value": "80px",
+      "usage": "간격 80px — 4배수 기본 간격 (공식 문서: 4배수 간격으로 구성하는 것을 권장)",
+      "primitiveRef": "primitive.80",
+      "cssVar": "--spacing-80",
+      "source": "packages/theme/src/theme/spacing/index.ts:22"
+    },
+    "0.5": {
+      "value": "0.5px",
+      "usage": "간격 0.5px — 4배수·2px 단위에 속하지 않는 값. 공식 문서에 이 값의 용도 설명은 없음",
+      "primitiveRef": null,
+      "writtenAs": "0.5: '0.5px'",
+      "cssVar": "--spacing-0_5",
+      "source": "packages/theme/src/theme/spacing/index.ts:5"
+    }
+  }
+}

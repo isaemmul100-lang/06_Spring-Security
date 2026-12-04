@@ -1,0 +1,23 @@
+.alert {
+  padding: var(--spacing-12) var(--spacing-16);
+  border: 1px solid transparent;
+  border-radius: var(--radius-12);
+}
+
+.error {
+  background: var(--semantic-surface-negative-primary);
+  border-color: var(--semantic-line-negative-primary);
+  color: var(--semantic-foreground-negative-strong);
+}
+
+.success {
+  background: var(--semantic-surface-positive-primary);
+  border-color: var(--semantic-line-positive-primary);
+  color: var(--semantic-foreground-neutral-primary);
+}
+
+.info {
+  background: var(--semantic-surface-brand-subtle);
+  border-color: var(--semantic-line-brand-primary);
+  color: var(--semantic-foreground-neutral-primary);
+}

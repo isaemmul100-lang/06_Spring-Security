@@ -1,0 +1,27 @@
+.frame {
+  overflow: hidden;
+  border: 1px solid var(--semantic-line-neutral-primaryOpaque);
+  border-radius: var(--radius-12);
+  background: var(--semantic-background-neutral-primary);
+  transition:
+    border-color 0.15s,
+    box-shadow 0.15s;
+}
+
+.frame:focus-within {
+  border-color: var(--semantic-surface-brand-heavy);
+  box-shadow: 0 0 0 3px var(--semantic-line-brand-focus);
+}
+
+.invalid,
+.invalid:focus-within {
+  border-color: var(--semantic-line-negative-strong);
+  box-shadow: 0 0 0 3px var(--semantic-line-negative-focus);
+}
+
+.area {
+  min-height: 360px;
+  max-height: 70vh;
+  overflow-y: auto;
+  padding: var(--spacing-16);
+}

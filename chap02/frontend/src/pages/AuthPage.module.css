@@ -1,0 +1,58 @@
+/* 로그인·회원 가입 화면이 함께 쓰는 스타일 */
+.wrap {
+  display: flex;
+  justify-content: center;
+  padding-top: var(--spacing-40);
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-24);
+  width: 100%;
+  max-width: 420px;
+  padding: var(--spacing-32);
+  background: var(--semantic-background-neutral-primary);
+  border: 1px solid var(--semantic-line-neutral-primaryOpaque);
+  border-radius: var(--radius-16);
+}
+
+.heading {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-4);
+}
+
+.subtitle {
+  color: var(--semantic-foreground-neutral-secondary);
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-16);
+}
+
+.submit {
+  width: 100%;
+  margin-top: var(--spacing-8);
+}
+
+.switch {
+  text-align: center;
+  color: var(--semantic-foreground-neutral-secondary);
+}
+
+.switch a {
+  color: var(--semantic-foreground-brand-primary);
+}
+
+@media (max-width: 767px) {
+  .wrap {
+    padding-top: var(--spacing-8);
+  }
+
+  .card {
+    padding: var(--spacing-24);
+  }
+}

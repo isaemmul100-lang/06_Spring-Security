@@ -1,0 +1,30 @@
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-8);
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--spacing-8) var(--spacing-16);
+  border: 1px solid var(--semantic-line-neutral-primaryOpaque);
+  border-radius: var(--radius-full);
+  background: var(--semantic-background-neutral-primary);
+  color: var(--semantic-foreground-neutral-secondary);
+  transition:
+    background-color 0.15s,
+    border-color 0.15s;
+}
+
+.chip:hover {
+  background: var(--semantic-surface-neutral-tertiary);
+  color: var(--semantic-foreground-neutral-primary);
+}
+
+.selected,
+.selected:hover {
+  border-color: var(--semantic-line-brand-primary);
+  background: var(--semantic-surface-brand-subtle);
+  color: var(--semantic-foreground-brand-primary);
+}

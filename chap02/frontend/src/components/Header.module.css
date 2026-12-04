@@ -1,0 +1,125 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--semantic-background-neutral-primary);
+  border-bottom: 1px solid var(--semantic-line-neutral-primaryOpaque);
+}
+
+.inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-16);
+  max-width: 1440px;
+  min-height: var(--spacing-64);
+  margin: 0 auto;
+  padding: var(--spacing-8) var(--spacing-32);
+}
+
+.left {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-24);
+  min-width: 0;
+}
+
+.logo {
+  flex-shrink: 0;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--spacing-6);
+  color: var(--semantic-foreground-neutral-primary);
+}
+
+.logoSub {
+  color: var(--semantic-foreground-neutral-secondary);
+}
+
+.nav {
+  display: flex;
+  gap: var(--spacing-4);
+}
+
+.navLink {
+  padding: var(--spacing-6) var(--spacing-12);
+  border-radius: var(--radius-8);
+  color: var(--semantic-foreground-neutral-secondary);
+  transition: background-color 0.15s;
+}
+
+.navLink:hover {
+  background: var(--semantic-surface-neutral-tertiary);
+  color: var(--semantic-foreground-neutral-primary);
+}
+
+.active,
+.active:hover {
+  background: var(--semantic-surface-brand-subtle);
+  color: var(--semantic-foreground-brand-primary);
+}
+
+.right {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-12);
+  flex-shrink: 0;
+}
+
+.member {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-8);
+  padding-left: var(--spacing-4);
+}
+
+.memberText {
+  display: flex;
+  flex-direction: column;
+}
+
+.email {
+  color: var(--semantic-foreground-neutral-tertiary);
+}
+
+@media (max-width: 1199px) {
+  .inner {
+    padding-inline: var(--spacing-24);
+  }
+
+  .memberText {
+    display: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .inner {
+    padding-inline: var(--spacing-16);
+  }
+
+  .left {
+    gap: var(--spacing-12);
+  }
+
+  .logoSub {
+    display: none;
+  }
+
+  /* 메뉴는 로고와 같은 곳(/posts)으로 가므로 좁은 화면에서는 숨긴다 */
+  .nav {
+    display: none;
+  }
+
+  .right {
+    gap: var(--spacing-4);
+  }
+
+  .member {
+    display: none;
+  }
+
+  .writeButton {
+    padding-inline: var(--spacing-12);
+  }
+}

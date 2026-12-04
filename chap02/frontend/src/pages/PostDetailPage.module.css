@@ -1,0 +1,133 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-20);
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--spacing-12);
+}
+
+.back {
+  color: var(--semantic-foreground-neutral-secondary);
+}
+
+.back:hover {
+  color: var(--semantic-foreground-neutral-primary);
+}
+
+.toolbarActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-8);
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  grid-template-areas:
+    'article aside'
+    'comments aside';
+  align-items: start;
+  gap: var(--spacing-20);
+}
+
+.article {
+  grid-area: article;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-32);
+  padding: var(--spacing-32);
+  background: var(--semantic-background-neutral-primary);
+  border: 1px solid var(--semantic-line-neutral-primaryOpaque);
+  border-radius: var(--radius-12);
+}
+
+.articleHeader {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--spacing-12);
+}
+
+.title {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--spacing-8);
+  width: 100%;
+  color: var(--semantic-foreground-neutral-secondary);
+}
+
+.author {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-6);
+  color: var(--semantic-foreground-neutral-primary);
+}
+
+.dot {
+  color: var(--semantic-foreground-neutral-tertiary);
+}
+
+.reference {
+  margin-left: auto;
+  color: var(--semantic-foreground-brand-primary);
+}
+
+.reference:hover {
+  text-decoration: underline;
+}
+
+/* 본문 서식은 MarkdownContent.module.css 가 정한다 */
+.body {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.aside {
+  grid-area: aside;
+  position: sticky;
+  top: calc(var(--spacing-64) + var(--spacing-20));
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-16);
+}
+
+.comments {
+  grid-area: comments;
+  min-width: 0;
+}
+
+@media (max-width: 1199px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      'article'
+      'aside'
+      'comments';
+  }
+
+  .aside {
+    position: static;
+  }
+}
+
+@media (max-width: 767px) {
+  .article {
+    padding: var(--spacing-20);
+  }
+
+  .reference {
+    margin-left: 0;
+  }
+}

@@ -1,0 +1,19 @@
+.box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-8);
+  padding: var(--spacing-64) var(--spacing-24);
+  background: var(--semantic-background-neutral-primary);
+  border: 1px solid var(--semantic-line-neutral-primaryOpaque);
+  border-radius: var(--radius-12);
+  text-align: center;
+}
+
+.description {
+  color: var(--semantic-foreground-neutral-secondary);
+}
+
+.action {
+  margin-top: var(--spacing-16);
+}

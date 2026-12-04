@@ -1,0 +1,183 @@
+/*
+ * 본문(마크다운) 스타일. 작성 화면의 에디터와 상세 화면의 읽기 전용 에디터가 함께 쓴다.
+ * 글자 크기는 확장 설정에서 붙인 타입 스타일 클래스(body1Reading, heading2-bold 등)가 정한다.
+ *
+ * Tiptap 이 기본으로 넣는 CSS(injectCSS)는 끄고 같은 내용을 아래에 옮겼다.
+ * 기본 CSS 의 블록 사이 커서 색(black)만 토큰 색으로 바꿨다.
+ */
+
+/* ---------- Tiptap 기본 CSS (색만 토큰으로) ---------- */
+.content:global(.ProseMirror) {
+  position: relative;
+  overflow-wrap: break-word;
+  white-space: pre-wrap;
+  white-space: break-spaces;
+  font-variant-ligatures: none;
+  font-feature-settings: 'liga' 0;
+  outline: none;
+}
+
+.content :global([contenteditable='false']) {
+  white-space: normal;
+}
+
+.content :global([contenteditable='false'] [contenteditable='true']) {
+  white-space: pre-wrap;
+}
+
+.content :global(img.ProseMirror-separator) {
+  display: inline !important;
+  border: none !important;
+  margin: 0 !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+
+.content :global(.ProseMirror-gapcursor) {
+  display: none;
+  pointer-events: none;
+  position: absolute;
+  margin: 0;
+}
+
+.content :global(.ProseMirror-gapcursor)::after {
+  content: '';
+  display: block;
+  position: absolute;
+  top: -2px;
+  width: 20px;
+  border-top: 1px solid var(--semantic-foreground-neutral-primary);
+  animation: gapcursor-blink 1.1s steps(2, start) infinite;
+}
+
+@keyframes gapcursor-blink {
+  to {
+    visibility: hidden;
+  }
+}
+
+.content:global(.ProseMirror-focused) :global(.ProseMirror-gapcursor) {
+  display: block;
+}
+
+.content:global(.ProseMirror-hideselection) *::selection {
+  background: transparent;
+}
+
+.content:global(.ProseMirror-hideselection) * {
+  caret-color: transparent;
+}
+
+/* ---------- 본문 서식 ---------- */
+.content {
+  color: var(--semantic-foreground-neutral-primary);
+}
+
+.content > * + * {
+  margin-top: var(--spacing-12);
+}
+
+.content > :global(h2) {
+  margin-top: var(--spacing-32);
+}
+
+.content > :global(h3) {
+  margin-top: var(--spacing-24);
+}
+
+.content > :first-child {
+  margin-top: 0;
+}
+
+.content :global(h2),
+.content :global(h3),
+.content :global(p) {
+  margin-bottom: 0;
+}
+
+.content :global(ul),
+.content :global(ol) {
+  margin: 0;
+  padding-left: var(--spacing-24);
+}
+
+.content :global(ul) {
+  list-style: disc;
+}
+
+.content :global(ol) {
+  list-style: decimal;
+}
+
+.content :global(li + li) {
+  margin-top: var(--spacing-4);
+}
+
+.content :global(li > p) {
+  margin: 0;
+}
+
+.content :global(blockquote) {
+  margin: 0;
+  margin-inline: 0;
+  padding: var(--spacing-12) var(--spacing-16);
+  border-left: 4px solid var(--semantic-line-brand-primary);
+  border-radius: var(--radius-8);
+  background: var(--semantic-surface-neutral-tertiary);
+  color: var(--semantic-foreground-neutral-secondary);
+}
+
+.content :global(blockquote > * + *) {
+  margin-top: var(--spacing-8);
+}
+
+.content :global(code) {
+  padding: 0 var(--spacing-4);
+  border-radius: var(--radius-6);
+  background: var(--semantic-surface-neutral-secondary);
+  font-family: ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+}
+
+.content :global(pre) {
+  margin: 0;
+  padding: var(--spacing-16);
+  border-radius: var(--radius-12);
+  background: var(--semantic-surface-neutral-tertiary);
+  border: 1px solid var(--semantic-line-neutral-secondaryOpaque);
+  overflow-x: auto;
+  white-space: pre;
+}
+
+.content :global(pre code) {
+  padding: 0;
+  background: none;
+}
+
+.content :global(a) {
+  color: var(--semantic-foreground-brand-primary);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* 허용하지 않는 주소(javascript: 등)의 링크는 Tiptap 이 href 를 비워서 그린다. 일반 글자처럼 보이게 한다. */
+.content :global(a[href='']),
+.content :global(a:not([href])) {
+  color: inherit;
+  text-decoration: none;
+  pointer-events: none;
+}
+
+.content :global(hr) {
+  margin-block: var(--spacing-24);
+  border: none;
+  border-top: 1px solid var(--semantic-line-neutral-primaryOpaque);
+}
+
+/* 입력 안내 문구 (Placeholder 확장이 data-placeholder 를 붙인다) */
+.content :global(p.is-editor-empty:first-child)::before {
+  content: attr(data-placeholder);
+  float: left;
+  height: 0;
+  pointer-events: none;
+  color: var(--semantic-foreground-neutral-tertiary);
+}

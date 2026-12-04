@@ -1,0 +1,19 @@
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: var(--spacing-40);
+  height: var(--spacing-40);
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: var(--radius-10);
+  background: transparent;
+  color: var(--semantic-foreground-neutral-secondary);
+  transition: background-color 0.15s;
+}
+
+.toggle:hover {
+  background: var(--semantic-surface-neutral-tertiary);
+  color: var(--semantic-foreground-neutral-primary);
+}

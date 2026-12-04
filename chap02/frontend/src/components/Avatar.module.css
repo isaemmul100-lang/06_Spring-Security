@@ -1,0 +1,24 @@
+.avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border-radius: var(--radius-full);
+  background: var(--semantic-surface-neutral-secondary);
+  color: var(--semantic-foreground-neutral-secondary);
+}
+
+.sm {
+  width: var(--spacing-24);
+  height: var(--spacing-24);
+}
+
+.md {
+  width: var(--spacing-32);
+  height: var(--spacing-32);
+}
+
+.lg {
+  width: var(--spacing-40);
+  height: var(--spacing-40);
+}

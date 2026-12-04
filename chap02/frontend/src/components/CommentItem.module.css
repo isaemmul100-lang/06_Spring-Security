@@ -1,0 +1,72 @@
+.item {
+  display: flex;
+  gap: var(--spacing-12);
+  padding: var(--spacing-16) 0;
+  border-top: 1px solid var(--semantic-line-neutral-secondaryOpaque);
+}
+
+.item:first-child {
+  border-top: none;
+}
+
+.content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--spacing-6);
+  min-width: 0;
+}
+
+.meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--spacing-8);
+}
+
+.badge {
+  padding: 0 var(--spacing-6);
+  border-radius: var(--radius-6);
+  background: var(--semantic-surface-brand-subtle);
+  color: var(--semantic-foreground-brand-primary);
+}
+
+.time {
+  color: var(--semantic-foreground-neutral-tertiary);
+}
+
+.actions {
+  display: flex;
+  gap: var(--spacing-8);
+  margin-left: auto;
+}
+
+.textButton {
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--semantic-foreground-neutral-tertiary);
+}
+
+.textButton:hover:not(:disabled) {
+  color: var(--semantic-foreground-neutral-primary);
+  text-decoration: underline;
+}
+
+/* 일반 텍스트: 줄바꿈만 살린다 */
+.body {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.editor {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-8);
+}
+
+.editorActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--spacing-8);
+}

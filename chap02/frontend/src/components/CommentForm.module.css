@@ -1,0 +1,28 @@
+.box {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-12);
+  padding: var(--spacing-16);
+  border-radius: var(--radius-12);
+  background: var(--semantic-background-neutral-secondary);
+}
+
+.guest {
+  display: block;
+  text-align: center;
+  color: var(--semantic-foreground-neutral-secondary);
+}
+
+.link {
+  color: var(--semantic-foreground-brand-primary);
+  text-decoration: underline;
+}
+
+.writer {
+  color: var(--semantic-foreground-neutral-secondary);
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+}

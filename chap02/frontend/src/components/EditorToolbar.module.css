@@ -1,0 +1,52 @@
+/* 툴바 버튼을 입력칸 폭 전체에 같은 폭으로 펼친다.
+   버튼 수가 바뀌어도 한 줄에 모두 같은 폭으로 들어간다 (grid-auto-flow: column). */
+.toolbar {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: var(--spacing-4);
+  padding: var(--spacing-8);
+  border-bottom: 1px solid var(--semantic-line-neutral-primaryOpaque);
+  background: var(--semantic-background-neutral-secondary);
+}
+
+.button {
+  min-width: 0;
+  padding: var(--spacing-6) var(--spacing-4);
+  border: 1px solid transparent;
+  border-radius: var(--radius-8);
+  background: transparent;
+  color: var(--semantic-foreground-neutral-secondary);
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.button:hover {
+  background: var(--semantic-surface-neutral-tertiary);
+  color: var(--semantic-foreground-neutral-primary);
+}
+
+.active,
+.active:hover {
+  border-color: var(--semantic-line-brand-primary);
+  background: var(--semantic-surface-brand-subtle);
+  color: var(--semantic-foreground-brand-primary);
+}
+
+/* 좁은 화면: 5개씩 두 줄. 버튼이 좁아서 긴 이름("코드 블록")은 버튼 안에서 줄바꿈한다. */
+@media (max-width: 767px) {
+  .toolbar {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+
+  .button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    white-space: normal;
+    word-break: keep-all;
+  }
+}
