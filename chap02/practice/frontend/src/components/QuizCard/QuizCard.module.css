@@ -1,0 +1,135 @@
+.card {
+  display: flex;
+  width: 100%;
+  box-sizing: border-box;
+  padding: var(--space-lg);
+  align-self: start;
+  flex-direction: column;
+  gap: var(--space-md);
+  border: 1px solid var(--color-semantic-line-solid-normal);
+  border-radius: var(--radius-12);
+  background: var(--color-semantic-background-elevated-normal);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+}
+
+.header h2 {
+  margin: 0;
+}
+
+.quizScreenLink {
+  color: var(--color-semantic-status-positive);
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.quizScreenLink:hover {
+  text-decoration: underline;
+  text-underline-offset: var(--space-xs);
+}
+
+.generateButton {
+  width: 100%;
+  min-height: 36px;
+  padding: var(--space-xs) var(--space-md);
+  border: 0;
+  border-radius: var(--radius-8);
+  color: var(--color-filled-control-text);
+  background: var(--color-semantic-primary-normal);
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.generateButton:hover {
+  background: var(--color-semantic-primary-strong);
+}
+
+.loading {
+  margin: 0;
+  color: var(--color-semantic-label-neutral);
+}
+
+.error {
+  margin: 0;
+  color: var(--color-semantic-status-negative);
+}
+
+.list {
+  display: flex;
+  margin: 0;
+  padding-left: var(--space-lg);
+  flex-direction: column;
+  gap: var(--space-xs);
+  color: var(--color-semantic-label-normal);
+}
+
+.list li {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.item strong {
+  color: var(--color-semantic-label-normal);
+}
+
+.item textarea {
+  width: 100%;
+  min-height: 48px;
+  box-sizing: border-box;
+  padding: var(--space-sm);
+  border: 1px solid var(--color-semantic-line-solid-normal);
+  border-radius: var(--radius-8);
+  color: var(--color-semantic-label-normal);
+  background: var(--color-semantic-background-elevated-normal);
+  overflow: hidden;
+  resize: none;
+}
+
+.item textarea:focus {
+  border-color: var(--color-semantic-primary-normal);
+  outline: 2px solid var(--color-semantic-line-primary-normal);
+  outline-offset: 1px;
+}
+
+.gradeButton {
+  padding: var(--space-xs) var(--space-sm);
+  border: 0;
+  border-radius: var(--radius-8);
+  color: var(--color-filled-control-text);
+  background: var(--color-semantic-primary-normal);
+  cursor: pointer;
+}
+
+.gradeRow {
+  display: flex;
+  min-height: 32px;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+}
+
+.gradeButton:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.correct {
+  color: var(--color-semantic-status-positive);
+}
+
+.incorrect {
+  color: var(--color-semantic-status-negative);
+}
+
+@media (max-width: 680px) {
+  .header {
+    align-items: flex-start;
+  }
+}
